@@ -38,6 +38,9 @@ const leadSchema = z.object({
   honeypot: z.string().max(200),
 });
 
+/** Gesprächstermin, derselbe Link wie auf der Danke-Ansicht (src/config/site.config.ts). */
+const BOOKING_URL = 'https://cal.com/rocketbase-marten/discovery-vorabgesprach';
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -207,6 +210,44 @@ const sendFallbackMail = async (lead: StoredLead, reason: string) => {
   }
 };
 
+/**
+ * Eingangsbestätigung an die Person selbst. Nur mit BETA_CONFIRMATION_ENABLED=true, weil die
+ * Function damit Mails an fremde Adressen verschickt. Fester Text, nur der Vorname ist variabel
+ * (escaped), damit das Formular nicht als Versandweg für fremde Inhalte taugt. Wirft nie.
+ */
+const sendConfirmationMail = async (lead: StoredLead) => {
+  if (Netlify.env.get('BETA_CONFIRMATION_ENABLED') !== 'true') return;
+  const key = Netlify.env.get('PLUNK_SECRET_KEY');
+  if (!key || !lead.email) return;
+  const firstName = escape(lead.name.trim().split(/\s+/)[0] || '');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch('https://next-api.useplunk.com/v1/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        to: lead.email,
+        from: 'kontakt@rocketbase.io',
+        subject: 'Du stehst auf der Warteliste von campaignbench',
+        body: `
+          <p>Hallo ${firstName},</p>
+          <p>dein Eintrag ist angekommen. Wir öffnen campaignbench Team für Team und melden uns, sobald dein Zugang bereit ist.</p>
+          <p>Deine Antworten lesen wir alle. Sie entscheiden mit, welche Kanäle und Werkzeuge wir als Nächstes anbinden.</p>
+          <p>Wenn du uns vorher zeigen magst, wie ihr heute arbeitet: <a href="${BOOKING_URL}">Such dir hier einen Termin aus</a>. Oder antworte einfach auf diese Mail.</p>
+          <p>Viele Grüße<br />Marten Prieß<br />rocketbase.io software productions GmbH</p>
+          <p style="color:#8e897f;font-size:12px">Du bekommst diese Mail, weil du dich auf campaignbench.io in die Warteliste eingetragen hast. Einen Newsletter gibt es nicht. Löschen lassen: kurze Antwort genügt.</p>`,
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) console.error(`Plunk lehnt Bestätigung ab: HTTP ${res.status} ${await res.text()}`);
+  } catch (error) {
+    console.error('Plunk-Fehler (Bestätigung):', error);
+  } finally {
+    clearTimeout(timeout);
+  }
+};
+
 export default async (request: Request, context: Context) => {
   if (request.method !== 'POST') return json({ success: false, error: 'Method not allowed' }, 405);
 
@@ -283,6 +324,8 @@ export default async (request: Request, context: Context) => {
       console.error('Zustellung ans Sales-Backend fehlgeschlagen:', delivery.reason);
       await sendFallbackMail(stored, delivery.reason);
     }
+
+    await sendConfirmationMail(stored);
 
     // Serverseitiges Lead-Event an Meta, best-effort und nur mit Marketing-Einwilligung: Die
     // Datenschutzerklärung nennt die Einwilligung als Rechtsgrundlage, also geht ohne sie auch

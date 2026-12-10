@@ -16,6 +16,8 @@ export interface SiteConfig {
     country: string;
   };
   socialLinks: string[];
+  /** Terminbuchung für ein kurzes Gespräch (Danke-Ansicht, Begleitung) */
+  bookingUrl: string;
   twitter?: {
     site: string;
     creator: string;
@@ -62,6 +64,7 @@ const siteConfig: SiteConfig = {
     'https://www.linkedin.com/company/rocketbase-io/',
     'https://www.instagram.com/rocketbase.io/',
   ],
+  bookingUrl: 'https://cal.com/rocketbase-marten/discovery-vorabgesprach',
   verification: {
     google: env.GOOGLE_SITE_VERIFICATION,
     bing: env.BING_SITE_VERIFICATION,

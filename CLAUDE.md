@@ -6,13 +6,14 @@ Marketing-Website für campaignbench (campaignbench.io). Astro 7, Tailwind v4, T
 
 - campaignbench ist die vereinfachte, eigenständige Fassung des Sales-Tools unter sales.rocketbase.io: Ideenboard mit KI, Posts-Board, Kampagnen-Auswertung für Meta, Kennzahlen der Funnel-Seiten, Kanäle, Briefaktionen. Code des Tools: `/Users/marten/Development/2026/rcktbs-sales`.
 - Das Produkt ist noch nicht fertig. Die Seite sammelt eine Warteliste. **Nur behaupten, was gebaut oder im Fahrplan steht** (Startseite `#fahrplan`). Funnel-Seiten, Budgetplanung, Beobachten fremder Profile, TikTok und Google Ads sind „als Nächstes“ oder „später“.
-- Beispieldaten gehören zur erfundenen „Rösterei Kornblume“. Keine echten Kunden, Namen oder Zahlen aus dem Sales-Tool auf die Seite.
+- Beispieldaten gehören zur erfundenen „Rösterei Kornblume“. Keine echten Kunden oder Namen aus dem Sales-Tool auf die Seite. Einzige Ausnahme ist `Team.astro`: eigene Anzeigen und eigene Trichterzahlen von rocketbase.io, mit Stand-Datum (siehe README „Echte Zahlen und Motive“).
 
 ## Aufbau
 
 - Seiten in `src/pages/`, alle über `src/layouts/SiteLayout.astro`. `hasWaitlist` setzen, wenn die Seite einen `#warteliste`-Block hat.
 - Navigation und Footer kommen aus `src/data/navigation.ts`. Ein `soon`-Eintrag erscheint ausgegraut.
-- Bei einer neuen Seite auch `src/pages/og/[...slug].ts`, `src/pages/llms.txt.ts` und `src/pages/llms-full.txt.ts` ergänzen.
+- Bei einer neuen Seite auch `src/pages/og/[...slug].ts`, `src/pages/llms.txt.ts`, `src/pages/llms-full.txt.ts` und die Seitenliste in `e2e/warteliste.e2e.ts` ergänzen, dann `pnpm og:capture <slug>`.
+- Anwendungsseiten für die Suche (z. B. `/meta-anzeigen-auswerten/`) haben bewusst je einen eigenen Einstieg und Aufbau. Keine gemeinsame Schablone daraus machen.
 - FAQs stehen in `src/data/faqs.ts` und speisen Seite, FAQ-Schema und `llms-full.txt`.
 - Klickbare Dummies: `src/components/demo/` (Astro) und `src/scripts/demo/` (TypeScript, eine Datei pro Ansicht). Beispieldaten nur in `data.ts`, Post-Motive über `motif.ts`.
 - Fragebogen der Warteliste: Fragen in `src/data/beta.ts`, `multi: true` erlaubt Mehrfachauswahl.

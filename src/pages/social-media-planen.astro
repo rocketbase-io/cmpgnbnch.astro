@@ -1,0 +1,73 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Demo from '@/components/demo/Demo.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import { guideFaqs } from '@/data/faqs';
+import { createBreadcrumbSchema, createFAQSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+
+const faqs = guideFaqs['social-media-planen'];
+const url = `${siteConfig.url}/social-media-planen/`;
+const schemas = [
+  createFAQSchema(faqs),
+  createBreadcrumbSchema([
+    { name: 'Start', url: `${siteConfig.url}/` },
+    { name: 'Social Media planen für kleine Unternehmen', url },
+  ]),
+];
+---
+
+<SiteLayout
+  title="Social Media planen für kleine Unternehmen"
+  description="Instagram, Facebook und LinkedIn in einem Kalender planen: Entwurf freigeben, Termin wählen, der Post geht von selbst raus. Für Betriebe ohne Marketing-Abteilung."
+  extraSchemas={schemas}
+  hasWaitlist
+  accent="mint"
+>
+  <header class="shero">
+    <div class="wrap">
+      <div class="shero-text">
+        <span class="eyebrow"><span class="dot"></span>Social Media planen für kleine Unternehmen</span>
+        <h1>Wann habt ihr <span class="hl-under">zuletzt gepostet</span>?</h1>
+        <p class="lead">
+          Bei den meisten Betrieben lautet die ehrliche Antwort: als gerade Zeit war. Drei Posts im November, dann vier
+          Wochen Stille, weil das Tagesgeschäft vorging. Ein Plan, der sich selbst abarbeitet, löst genau das.
+        </p>
+        <div class="shero-cta">
+          <a class="btn" href="#warteliste">Auf die Warteliste</a>
+        </div>
+      </div>
+      <div class="shero-stage" style="max-width:1100px">
+        <div class="stage"><Demo kind="posts" /></div>
+        <p class="hint" style="justify-content:center;margin:14px 0 28px">Klickbar: einen Entwurf freigeben und einen Termin wählen, oben auf „Kalender“ wechseln.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap prose-col">
+      <h2>Einmal in der Woche zwanzig Minuten</h2>
+      <p>
+        Das Posts-Board hat drei Spalten. Unter „In Arbeit“ liegen die Entwürfe aus dem
+        <a href="/ideenboard/">Ideenboard</a>. Ihr gebt frei, was passt, und wählt einen Termin. Unter „Bereit“ wartet der
+        Post, bis er dran ist, dann veröffentlicht campaignbench ihn auf Instagram, Facebook oder LinkedIn. Montags
+        zwanzig Minuten reichen, um die Woche zu füllen.
+      </p>
+      <p>
+        Ein Motiv kann auf mehreren Kanälen laufen, jeweils mit eigenem Text: knapp und mit Hashtags auf Instagram,
+        sachlicher auf LinkedIn. Die Wochenansicht zeigt nach Kanal gefärbt, was wann rausgeht.
+      </p>
+      <h2>Nach dem Posten ist vor dem Nachsehen</h2>
+      <p>
+        Sobald ein Post live ist, stehen Aufrufe, Likes und Speicherungen auf derselben Karte. Nach ein paar Wochen
+        seht ihr unter <a href="/kanaele/">Kanäle</a>, ob bei euch Reels oder Karussells besser laufen, und plant
+        entsprechend.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Fragen zum Planen" items={faqs} />
+
+  <BetaSection lead="Welche Kanäle bespielt ihr, und wie regelmäßig klappt das heute?" source="seo-planen" blob="mint" />
+</SiteLayout>

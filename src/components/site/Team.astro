@@ -1,0 +1,71 @@
+---
+/**
+ * „Wer dahintersteckt“: rocketbase nutzt das Werkzeug für die eigenen Kampagnen.
+ * Die Zahlen stammen aus dem Sales-Backend (GET /api/website-stats/funnel?days=30),
+ * Stand siehe `stand`. Beim Aktualisieren alle vier Werte gemeinsam ersetzen.
+ * Die Motive sind echte Anzeigen von rocketbase.io (rcktbs-sales/ads/welle-1).
+ */
+import { Image } from 'astro:assets';
+import marten from '@/assets/proof/marten-priess.webp';
+import rabatt from '@/assets/proof/rabatt.webp';
+import ordner from '@/assets/proof/ordner.webp';
+import krank from '@/assets/proof/krank.webp';
+import aufstellung from '@/assets/proof/aufstellung.webp';
+
+const stand = '11.11. bis 10.12.2026';
+const funnel = [
+  { n: 269, label: 'Besucher auf unseren Funnel-Seiten' },
+  { n: 66, label: 'kamen bis zum Kontaktschritt' },
+  { n: 11, label: 'fingen das Formular an' },
+  { n: 4, label: 'Anfragen' },
+];
+const ads = [
+  { src: rabatt, alt: 'Anzeige von rocketbase: 12 % Rabatt, 29 % weniger Gewinn', cap: 'Angebot & Kalkulation' },
+  { src: ordner, alt: 'Anzeige von rocketbase: Sechs Dateien, alle heißen final', cap: 'Angebot & Kalkulation' },
+  { src: krank, alt: 'Anzeige von rocketbase: 06:12, bin krank, wer macht Deichstraße?', cap: 'Einsatz & Abrechnung' },
+  { src: aufstellung, alt: 'Anzeige von rocketbase: Aufstellung Montag, Ingo fällt aus, wer spielt?', cap: 'Einsatz & Abrechnung' },
+];
+---
+
+<section id="team" class="ruled">
+  <div class="wrap">
+    <div class="team-head">
+      <Image class="team-photo" src={marten} alt="Marten Prieß, Gründer von rocketbase" width={120} height={120} />
+      <div>
+        <span class="eyebrow">Wer dahintersteckt</span>
+        <h2>Wir machen unser eigenes Marketing damit.</h2>
+      </div>
+    </div>
+    <div class="team-grid">
+      <div>
+        <p class="lead">
+          campaignbench entsteht bei rocketbase in Winsen (Luhe). Wir bauen seit 2015 Software für Betriebe und hatten
+          für Marketing nie eine eigene Abteilung. Also haben wir uns das Werkzeug gebaut, das uns fehlte.
+        </p>
+        <p style="margin-top:16px">
+          Die Anzeigen rechts liefen für rocketbase.io, entworfen in derselben KI-Werkstatt, die in campaignbench
+          steckt. Die Zahlen darunter lesen wir jede Woche, und sie stehen hier, wie sie sind: Von 66 Leuten am
+          Kontaktschritt fangen 11 das Formular an. An dieser Stelle arbeiten wir gerade.
+        </p>
+        <p class="team-sig">Marten Prieß, Gründer</p>
+      </div>
+      <div class="team-ads">
+        {ads.map((a) => (
+          <figure>
+            <Image src={a.src} alt={a.alt} widths={[240, 480]} sizes="(min-width: 960px) 150px, 45vw" />
+            <figcaption>{a.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class="team-funnel">
+      {funnel.map((f) => (
+        <div>
+          <strong>{f.n}</strong>
+          <span>{f.label}</span>
+        </div>
+      ))}
+    </div>
+    <p class="team-note">Unsere eigenen Kampagnen für rocketbase.io, {stand}.</p>
+  </div>
+</section>

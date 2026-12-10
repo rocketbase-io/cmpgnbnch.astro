@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import siteConfig from '@/config/site.config';
-import { startFaqs, ideenFaqs, auswertungFaqs, kanaeleFaqs, type FaqItem } from '@/data/faqs';
+import { startFaqs, ideenFaqs, auswertungFaqs, kanaeleFaqs, guideFaqs, type FaqItem } from '@/data/faqs';
 
 /**
  * /llms-full.txt: der fachliche Inhalt der Website in einem Abruf, als Markdown.
@@ -48,13 +48,19 @@ Quelle: ${base}/auswertung/
 - Je Kampagne und Anzeige: Ausgaben, Impressionen, Reichweite und Klicks aus dem Meta-Werbekonto, Besucher, Kontaktschritte und Leads von der eigenen Website. Kosten je Schritt.
 - Anzeigen sortieren und pausieren; pausierte zählen in der Summe weiter.
 - Trichter je Funnel-Seite mit dem größten Verlust markiert; Vergleich mehrerer Einstiegsseiten (Tore).
-- Zählung auf der Website ohne Cookies, Zuordnung über die Kampagnen-Kennung in der URL.
+- Zahlen aus Meta alle 15 Minuten. Zählung auf der Website ohne Cookies, Zuordnung über die Kampagnen-Kennung in der URL.
 
 ## Briefaktionen
 
 Quelle: ${base}/#brief
 
 Persönliche Briefe an Firmenkunden, je Empfänger formuliert, mit Screenshot einer für diese Firma vorbereiteten Beispielseite und QR-Code dorthin. Scans und Termine zählen in die Auswertung.
+
+## Begleitung
+
+Quelle: ${base}/#begleitung
+
+In der Beta richten wir campaignbench mit jedem Team gemeinsam ein (Markenkontext, Kanäle, Bilderpool), begleiten die erste Kampagne und schauen nach zwei Wochen zusammen in die Auswertung. Die Beta ist kostenlos; Preise stehen noch nicht fest.
 
 ## Fahrplan
 
@@ -77,6 +83,10 @@ ${faqBlock(auswertungFaqs)}
 ## Fragen zu den Kanälen
 
 ${faqBlock(kanaeleFaqs)}
+
+## Weitere Fragen
+
+${faqBlock(Object.values(guideFaqs).flat())}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

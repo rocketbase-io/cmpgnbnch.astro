@@ -36,7 +36,7 @@ const consentEnabled = import.meta.env.PUBLIC_CONSENT_ENABLED === 'true';
       </div>
       {footerColumns.map((col) => (
         <div>
-          <h5>{col.title}</h5>
+          <p class="foot-h">{col.title}</p>
           <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </div>
       ))}

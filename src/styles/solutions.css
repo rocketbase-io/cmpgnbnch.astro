@@ -64,3 +64,12 @@ body.accent-mint { --hl: var(--spark); --hl-dot: var(--mint-500); --hl-soft: var
 .tor-table .hot { color: var(--flare-700); font-weight: 650; }
 .table-card { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
 .ints { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Fließtext-Spalte der Anwendungsseiten */
+.prose-col { max-width: 760px; }
+.prose-col h2 { font-size: clamp(26px, 3vw, 36px); margin: 44px 0 14px; }
+.prose-col h2:first-child { margin-top: 0; }
+.prose-col p { margin: 0 0 14px; font-size: 18px; color: var(--ink-700); }
+.prose-col a { text-decoration: underline; text-underline-offset: 3px; }
+.shero-text > .eyebrow { margin-bottom: 4px; }
+@media (min-width: 860px) { .foot-grid { grid-template-columns: 2fr repeat(4, 1fr); } }

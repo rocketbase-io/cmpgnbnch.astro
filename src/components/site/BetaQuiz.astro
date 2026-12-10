@@ -5,6 +5,7 @@
  * Fragen und IDs stehen in src/data/beta.ts.
  */
 import { betaQuestions, betaWishQuestion, BETA_FUNNEL } from '@/data/beta';
+import siteConfig from '@/config/site.config';
 
 interface Props {
   /** Stelle auf der Seite, geht als `quelle` in die Herkunft */
@@ -93,6 +94,11 @@ const total = betaQuestions.length + 1;
   <div class="quiz-done" role="status" hidden>
     <b>Danke, du bist dabei.</b>
     <span>Wir melden uns, sobald ein Platz frei ist. Deine Antworten lesen wir alle, sie bestimmen mit, was wir als Nächstes bauen.</span>
+    <div class="quiz-next-step">
+      <strong>Zeig uns, wie ihr heute arbeitet.</strong>
+      <span>In einem kurzen Videogespräch schauen wir auf eure Kanäle und sagen ehrlich, ob campaignbench schon zu euch passt.</span>
+      <a class="btn" href={siteConfig.bookingUrl} target="_blank" rel="noopener" data-booking>Termin aussuchen</a>
+    </div>
   </div>
 </form>
 
@@ -250,6 +256,7 @@ const total = betaQuestions.length + 1;
         form.querySelector<HTMLElement>('.quiz-progress')!.hidden = true;
         form.querySelector<HTMLElement>('.quiz-done')!.hidden = false;
         trackMetaLead(eventId);
+        form.querySelector('[data-booking]')?.addEventListener('click', () => track('Beta: Termin', { quelle: form.dataset.source || '' }), { once: true });
         track('Beta: Abgeschickt', {
           quelle: form.dataset.source || '',
           rolle: answers.get('rolle')?.optionId ?? '',

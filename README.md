@@ -20,10 +20,11 @@ pnpm lint
 
 | Pfad | Inhalt |
 |---|---|
-| `/` | Startseite: Hero mit Ideenboard, drei Säulen, Produkt-Tour, Briefaktionen, KI-Prinzipien, Fahrplan, Funktionen, FAQ, Warteliste |
+| `/` | Startseite: Hero mit Ideenboard, drei Säulen, Produkt-Tour, Briefaktionen, KI-Prinzipien, Begleitung, Team mit echten Zahlen, Fahrplan, Funktionen, FAQ, Warteliste |
 | `/ideenboard/` | Ideenboard, Markenkontext, Formate, Posts-Board |
 | `/auswertung/` | Kampagne mit Kennzahlen, Trichter, Vergleich der Tore, Quellen |
 | `/kanaele/` | Eigene Kanäle, beobachtete Profile, Veröffentlichen |
+| `/social-media-posts-mit-ki/`, `/social-media-planen/`, `/meta-anzeigen-auswerten/`, `/werbebrief-mit-qr-code/` | Anwendungsseiten für die Suche, je mit einem Dummy, Fließtext und FAQ (`guideFaqs` in `src/data/faqs.ts`, Links in `guides` in `navigation.ts`) |
 | `/kontakt/` | Kontaktformular |
 | `/impressum/`, `/datenschutz/` | Rechtstexte, Betreiber ist die rocketbase.io software productions GmbH |
 
@@ -46,6 +47,16 @@ Die Produktansichten sind kein Screenshot. Sie werden im Browser aus Beispieldat
 - Die Logik liegt in `src/scripts/demo/`, Beispieldaten nur in `data.ts`. `motif.ts` zeichnet die Post-Vorschauen aus Headline, Akzentwort und einer kleinen Illustration.
 - `DemoTour.astro` setzt mehrere Dummies hinter Tabs in einen App-Rahmen (`AppFrame.astro`).
 
+## Echte Zahlen und Motive
+
+Der Abschnitt „Wer dahintersteckt“ (`src/components/site/Team.astro`) zeigt als einziger echte Daten: vier Anzeigen von rocketbase.io (aus `rcktbs-sales/ads/welle-1`, verkleinert nach `src/assets/proof/`) und den Trichter der eigenen Funnel-Seiten über 30 Tage. Die Zahlen kommen aus dem Sales-Backend:
+
+```sh
+curl -H "X-Api-Token: $SALES_API_TOKEN" "$SALES_API_URL/api/website-stats/funnel?days=30"
+```
+
+`total.visitors`, `contactReached`, `formStarted` und `leads` gemeinsam in `Team.astro` ersetzen und `stand` anpassen. Alle anderen Ansichten bleiben bei der erfundenen Rösterei.
+
 ## Beta-Fragebogen und Kontakt
 
 Der Block `#warteliste` (`BetaSection.astro`) enthält den Fragebogen: Rolle, genutzte Werkzeuge (Mehrfachauswahl), bespielte Kanäle (Mehrfachauswahl), Zeitaufwand pro Woche, dann Wunsch-Freitext und Kontaktdaten. Bei Mehrfachauswahl geht eine Antwort mit allen IDs kommagetrennt ins CRM. Fragen und IDs stehen in `src/data/beta.ts`. Das Feld im Hero (`BetaStart.astro`) trägt die Mail-Adresse nur vor und springt zum Fragebogen.
@@ -55,6 +66,10 @@ Beide Formulare laufen wie auf rocketbase.io:
 - `/api/beta` (`netlify/functions/beta.ts`) und `/api/contact` (`contact.ts`) legen jeden Eintrag zuerst in Netlify Blobs ab (Store `funnel-leads`) und stellen ihn dann an `SALES_API_URL/api/public/funnel-events` zu. Im CRM heißen die Strecken `campaignbench-beta` und `campaignbench-kontakt`.
 - `lead-redeliver.ts` liefert alle zehn Minuten nach, was nicht angekommen ist.
 - Wer ohne JavaScript absendet, bekommt einen Bestätigungsschritt (`netlify/lib/human-check.ts`).
+
+Nach dem Absenden zeigt der Fragebogen einen Terminlink (`bookingUrl` in `src/config/site.config.ts`, Ereignis `Beta: Termin`). Mit `BETA_CONFIRMATION_ENABLED=true` und gesetztem `PLUNK_SECRET_KEY` schickt `beta.ts` der Person zusätzlich eine Eingangsbestätigung mit festem Text.
+
+`pnpm test:e2e` baut die Seite und prüft mit Playwright alle Seiten bei 375 px, den Fragebogen (mit abgefangenem `/api/beta`, also ohne CRM-Eintrag) und eine Runde im Ideenboard.
 
 Lokal testen mit `pnpm dev:netlify`. Für Testeinträge `SALES_API_URL` auf einen lokalen Dienst stellen, sonst landen sie im echten CRM.
 
@@ -78,6 +93,7 @@ Plausible lädt, sobald `PUBLIC_PLAUSIBLE_SCRIPT_ID` gesetzt ist (`src/component
 | `Beta: Kanäle` | Frage 3 beantwortet | `quelle`, `kanaele` |
 | `Beta: Zeitaufwand` | Frage 4 beantwortet | `quelle`, `zeit` |
 | `Beta: Abgeschickt` | Fragebogen angekommen | `quelle`, `rolle`, `zeit` |
+| `Beta: Termin` | Klick auf den Terminlink nach dem Absenden | `quelle` |
 | `Beta: Fehler` | Absenden gescheitert | `grund` |
 | `Kontakt: Abgeschickt` | Kontaktformular angekommen | |
 | `Demo` | erste Bedienung eines Dummys | `ansicht`, `seite` |

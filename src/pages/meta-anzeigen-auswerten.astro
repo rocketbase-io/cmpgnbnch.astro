@@ -1,0 +1,102 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Demo from '@/components/demo/Demo.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import { guideFaqs } from '@/data/faqs';
+import { createBreadcrumbSchema, createFAQSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+
+const faqs = guideFaqs['meta-anzeigen-auswerten'];
+const terms = [
+  { k: 'CPM', name: 'Kosten je 1.000 Impressionen', calc: 'Ausgaben ÷ Impressionen × 1.000', says: 'Wie teuer es ist, eure Zielgruppe überhaupt zu erreichen.' },
+  { k: 'CTR', name: 'Klickrate', calc: 'Klicks ÷ Impressionen', says: 'Ob das Motiv im Feed jemanden anhält.' },
+  { k: 'CPC', name: 'Kosten pro Klick', calc: 'Ausgaben ÷ Klicks', says: 'Was ein Besuch auf eurer Seite kostet. Mehr nicht.' },
+  { k: 'CPL', name: 'Kosten pro Lead', calc: 'Ausgaben ÷ Anfragen', says: 'Die einzige dieser Zahlen, die mit eurem Umsatz zu tun hat.' },
+];
+const url = `${siteConfig.url}/meta-anzeigen-auswerten/`;
+const schemas = [
+  createFAQSchema(faqs),
+  createBreadcrumbSchema([
+    { name: 'Start', url: `${siteConfig.url}/` },
+    { name: 'Meta-Anzeigen auswerten', url },
+  ]),
+];
+---
+
+<SiteLayout
+  title="Meta-Anzeigen auswerten: Kosten pro Lead"
+  description="Facebook- und Instagram-Anzeigen auswerten: CPM, CTR, CPC und Kosten pro Lead verständlich erklärt, mit Ausgaben aus Meta und Anfragen von eurer Website in einer Zeile."
+  extraSchemas={schemas}
+  hasWaitlist
+  accent="flare"
+>
+  <header class="shero">
+    <div class="wrap">
+      <div class="shero-text">
+        <span class="eyebrow"><span class="dot"></span>Meta-Anzeigen auswerten</span>
+        <h1>236,90 € ausgegeben. <span class="hl-under">Und jetzt?</span></h1>
+        <p class="lead">
+          Der Ads Manager meldet 538 Klicks und eine Klickrate von 1,58 %. Ob das gut war, steht dort nicht. Dafür müsstet
+          ihr wissen, wie viele dieser Klicks zu einer Anfrage wurden, und diese Zahl liegt auf eurer Website.
+        </p>
+        <div class="shero-cta">
+          <a class="btn" href="#warteliste">Auf die Warteliste</a>
+          <a class="btn btn-ghost" href="#begriffe">CPM, CTR, CPL erklärt</a>
+        </div>
+      </div>
+      <div class="shero-stage" style="max-width:1100px">
+        <div class="stage"><Demo kind="campaign" /></div>
+        <p class="hint" style="justify-content:center;margin:14px 0 28px">Klickbar: nach „€ je Lead“ sortieren, eine Anzeige abschalten.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="begriffe">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Vier Kennzahlen, und welche davon zählt</h2>
+        <p class="lead">
+          Meta zeigt Dutzende Spalten. Für einen Betrieb, der Anfragen will, genügen vier. Drei davon beschreiben den Weg,
+          eine das Ergebnis.
+        </p>
+      </div>
+      <div class="table-card">
+        <table class="tor-table">
+          <thead><tr><th>Kürzel</th><th>Bedeutung</th><th>Rechnung</th><th>Was sie euch sagt</th></tr></thead>
+          <tbody>
+            {terms.map((t) => (
+              <tr><td><b>{t.k}</b></td><td>{t.name}</td><td class="mono" style="font-size:13px">{t.calc}</td><td>{t.says}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap prose-col">
+      <h2>Die Anzeige mit den meisten Klicks ist oft die teuerste</h2>
+      <p>
+        Im Beispiel oben holt das Reel 538 Klicks, mehr als jede andere Anzeige. Es bringt aber nur 14 Anfragen, macht
+        16,92 € je Stück. Das unscheinbare Karussell für Shop-Besucher kommt mit 301 Klicks auf 22 Anfragen und kostet
+        4,47 € je Stück. Wer nur auf Klicks schaut, steckt das Budget in die falsche Anzeige.
+      </p>
+      <p>
+        campaignbench holt Ausgaben, Impressionen und Klicks alle 15 Minuten aus eurem Meta-Werbekonto. Besucher und
+        Anfragen zählt ein kleines Skript auf eurer Website, ohne Cookies. Beides trifft sich über die Kennung, die jede
+        Anzeige in ihrem Link trägt.
+      </p>
+      <h2>Wo der Rest verloren geht</h2>
+      <p>
+        Zwischen Klick und Anfrage liegt eure Seite. Der Trichter zeigt Schritt für Schritt, wie weit Besucher kommen,
+        und markiert die Stelle mit dem größten Verlust.
+      </p>
+    </div>
+    <div class="wrap" style="margin-top:28px"><div class="stage"><Demo kind="funnel" /></div></div>
+  </section>
+
+  <Faq title="Fragen zur Auswertung von Anzeigen" items={faqs} />
+
+  <BetaSection lead="Wo schaut ihr heute nach, was eine Anzeige gebracht hat?" source="seo-meta-anzeigen" blob="flare" />
+</SiteLayout>

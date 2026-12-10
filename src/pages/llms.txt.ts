@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import siteConfig from '@/config/site.config';
+import { guides } from '@/data/navigation';
 
 /**
  * /llms.txt: kurze Inhaltsübersicht für Sprachmodelle (llmstxt.org).
@@ -36,6 +37,10 @@ Status: in Entwicklung, Warteliste über den Fragebogen auf der Startseite. Betr
 ## Funktionen
 
 ${PAGES.map((p) => `- [${p.title}](${base}/${p.path}): ${p.text}`).join('\n')}
+
+## Anwendungen
+
+${guides.map((g) => `- [${g.label}](${base}${g.href})`).join('\n')}
 
 ## Volltext
 

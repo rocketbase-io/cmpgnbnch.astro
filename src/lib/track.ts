@@ -12,6 +12,7 @@ export type TrackEvent =
   | 'Beta: Kanäle'
   | 'Beta: Zeitaufwand'
   | 'Beta: Abgeschickt'
+  | 'Beta: Termin'
   | 'Beta: Fehler'
   | 'Kontakt: Abgeschickt'
   | 'Demo'

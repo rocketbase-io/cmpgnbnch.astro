@@ -6,6 +6,8 @@ import DemoTour, { type TourTab } from '@/components/demo/DemoTour.astro';
 import BetaStart from '@/components/site/BetaStart.astro';
 import BetaSection from '@/components/site/BetaSection.astro';
 import Faq from '@/components/site/Faq.astro';
+import Begleitung from '@/components/site/Begleitung.astro';
+import Team from '@/components/site/Team.astro';
 import { startFaqs as faqs } from '@/data/faqs';
 import { createFAQSchema, createSoftwareSchema } from '@/lib/schema';
 import logoFull from '@/assets/branding/logo-full.svg';
@@ -167,6 +169,10 @@ const roadmap = [
       </div>
     </div>
   </section>
+
+  <Begleitung />
+
+  <Team />
 
   <!-- Fahrplan -->
   <section id="fahrplan" class="ruled">

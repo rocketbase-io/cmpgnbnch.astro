@@ -19,7 +19,9 @@ const STATUS: Record<Idea['status'], string> = {
  */
 export function mountBoard(root: HTMLElement, opts: { compact?: boolean }): void {
   const compact = !!opts.compact;
-  const ideas: BoardIdea[] = IDEAS.slice(0, compact ? 3 : 6).map((i) => ({ ...i, motif: { ...i.motif }, next: 0 }));
+  // Kleine Fassung: das vorgewählte Advents-Karussell steht vorn, auf dem Handy bleibt nur diese Karte.
+  const source = compact ? [IDEAS[1], IDEAS[0], IDEAS[2]] : IDEAS;
+  const ideas: BoardIdea[] = source.map((i) => ({ ...i, motif: { ...i.motif }, next: 0 }));
   const selected = new Set<string>(compact ? ['advent'] : []);
   let newIdx = 0;
   let busy = false;

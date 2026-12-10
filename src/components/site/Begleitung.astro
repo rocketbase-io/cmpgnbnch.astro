@@ -1,0 +1,49 @@
+---
+/**
+ * „Werkzeug plus Begleitung“: Die Zielgruppe will ihr Marketing selbst machen, braucht aber
+ * jemanden, der beim Einrichten und beim Lesen der Zahlen hilft.
+ */
+import siteConfig from '@/config/site.config';
+---
+
+<section id="begleitung" class="ruled">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Mit Begleitung</span>
+      <h2>Ihr macht es selbst. <span class="ser">Allein seid ihr dabei nicht.</span></h2>
+      <p class="lead">
+        Ein Werkzeug nimmt euch das Gestalten und Rechnen ab. Die Frage, womit man anfängt, bleibt. Deshalb richten wir
+        campaignbench in der Beta mit jedem Team gemeinsam ein und schauen danach regelmäßig mit auf die Zahlen.
+      </p>
+      <p style="margin-top:16px">
+        Die Beta kostet nichts. Was campaignbench danach kostet, legen wir mit den ersten Teams fest; wer auf der
+        Warteliste steht, erfährt es zuerst.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn" href="#warteliste">Auf die Warteliste</a>
+        <a class="btn btn-ghost" href={siteConfig.bookingUrl} target="_blank" rel="noopener">Erst kurz sprechen</a>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>
+        <strong>Einrichten</strong>
+        <span>
+          In einem Videogespräch hinterlegen wir euren Markenkontext: Tonfall, Farben, Zielgruppen, die Wörter, die bei
+          euch nie fallen. Wir verbinden Instagram, Facebook und LinkedIn und laden die ersten Fotos in den Bilderpool.
+          Danach kennt die KI euren Betrieb.
+        </span>
+      </li>
+      <li>
+        <strong>Die erste Kampagne</strong>
+        <span>Ihr bringt den Anlass mit, etwa eine Aktion im Advent. Die ersten Ideen entstehen im Gespräch.</span>
+      </li>
+      <li>
+        <strong>Zahlen lesen</strong>
+        <span>
+          Nach zwei Wochen schauen wir zusammen in die Auswertung: Welche Anzeige bringt Anfragen, wo steigen Besucher
+          aus, was lohnt eine zweite Runde.
+        </span>
+      </li>
+    </ol>
+  </div>
+</section>

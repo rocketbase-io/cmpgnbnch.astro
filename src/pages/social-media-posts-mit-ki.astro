@@ -1,0 +1,80 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Demo from '@/components/demo/Demo.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import { guideFaqs } from '@/data/faqs';
+import { createBreadcrumbSchema, createFAQSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+
+const faqs = guideFaqs['social-media-posts-mit-ki'];
+const url = `${siteConfig.url}/social-media-posts-mit-ki/`;
+const schemas = [
+  createFAQSchema(faqs),
+  createBreadcrumbSchema([
+    { name: 'Start', url: `${siteConfig.url}/` },
+    { name: 'Social-Media-Posts mit KI erstellen', url },
+  ]),
+];
+---
+
+<SiteLayout
+  title="Social-Media-Posts mit KI erstellen"
+  description="Posts, Karussells und Reels für Instagram, Facebook und LinkedIn mit KI erstellen: mit euren Farben, eurem Tonfall und euren Bildern statt jedes Mal bei null."
+  extraSchemas={schemas}
+  hasWaitlist
+>
+  <header class="shero">
+    <div class="wrap">
+      <div class="shero-text">
+        <span class="eyebrow"><span class="dot"></span>Social-Media-Posts mit KI erstellen</span>
+        <h1>Dienstag, 17:40 Uhr. Der Post für morgen <span class="hl-under">fehlt noch</span>.</h1>
+        <p class="lead">
+          Also schnell ChatGPT öffnen, den Betrieb erklären, einen Text bekommen, der nach jedem Betrieb klingt, und dann
+          in Canva ein Bild dazu bauen. Eine Stunde später ist Feierabend, der Post mittelmäßig. Es geht kürzer.
+        </p>
+        <div class="shero-cta">
+          <a class="btn" href="#warteliste">Auf die Warteliste</a>
+          <a class="btn btn-ghost" href="/ideenboard/">Mehr zum Ideenboard</a>
+        </div>
+      </div>
+      <div class="shero-stage" style="max-width:1100px">
+        <div class="stage"><Demo kind="board" /></div>
+        <p class="hint" style="justify-content:center;margin:14px 0 28px">Klickbar: Karte wählen, dann rechts „Headline schärfer“.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap prose-col">
+      <h2>Warum ein Chatfenster beim zehnten Post nervt</h2>
+      <p>
+        Der erste Text aus ChatGPT, Claude oder Gemini ist oft erstaunlich brauchbar. Das Problem kommt mit der
+        Wiederholung. Ein Chat weiß nicht, dass ihr eure Kunden duzt, dass bei euch nie „Premium“ auf einem Post steht und
+        dass ihr letzte Woche schon über das Röstdatum geschrieben habt. Wer das jedes Mal neu erklärt, spart keine Zeit
+        mehr.
+      </p>
+      <p>Und dann fehlt immer noch das Bild.</p>
+      <p>
+        In campaignbench hinterlegt ihr diesen Kontext einmal: Tonfall, Zielgruppen, Farben, Schriften, verbotene Wörter.
+        Dazu kommen eure Fotos im Bilderpool und feste Layouts für Einzelbild, Karussell und Reel. Eine neue Idee ist
+        damit sofort ein fertiges Motiv im richtigen Format, mit passendem Text für Instagram, Facebook oder LinkedIn.
+      </p>
+
+      <h2>Überarbeiten in Runden statt Prompt-Basteln</h2>
+      <p>
+        Gefällt euch ein Entwurf nicht, schreibt ihr, was anders werden soll: „kürzer“, „weniger Werbung, mehr Wissen“,
+        „als Karussell mit fünf Slides“. Die KI legt eine neue Runde an. Die alte bleibt liegen, falls Runde drei doch
+        besser war als Runde vier.
+      </p>
+      <p>
+        Was ihr ablehnt, landet mit Grund im Papierkorb und wird nicht wieder vorgeschlagen. Was euch gefällt, geht mit
+        einem Klick aufs <a href="/social-media-planen/">Posts-Board</a> und von dort zum geplanten Termin raus.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Fragen zu KI-Posts" items={faqs} />
+
+  <BetaSection lead="Sag uns, womit du deine Posts heute baust. Daran sehen wir, welche Vorlagen wir zuerst brauchen." source="seo-ki-posts" />
+</SiteLayout>

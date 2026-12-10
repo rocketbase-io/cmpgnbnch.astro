@@ -1,0 +1,80 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Demo from '@/components/demo/Demo.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import { guideFaqs } from '@/data/faqs';
+import { createBreadcrumbSchema, createFAQSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+
+const faqs = guideFaqs['werbebrief-mit-qr-code'];
+const url = `${siteConfig.url}/werbebrief-mit-qr-code/`;
+const schemas = [
+  createFAQSchema(faqs),
+  createBreadcrumbSchema([
+    { name: 'Start', url: `${siteConfig.url}/` },
+    { name: 'Werbebrief an Firmenkunden mit QR-Code', url },
+  ]),
+];
+---
+
+<SiteLayout
+  title="Werbebrief an Firmenkunden mit QR-Code"
+  description="Persönliche Werbebriefe an Firmenkunden: jeder Brief auf den Empfänger zugeschnitten, mit Beispielseite und QR-Code. Ihr seht, wer gescannt hat."
+  extraSchemas={schemas}
+  hasWaitlist
+>
+  <header class="shero" style="padding-bottom:40px">
+    <div class="wrap">
+      <div class="shero-text">
+        <span class="eyebrow"><span class="dot"></span>Werbebrief an Firmenkunden</span>
+        <h1>Ein Brief. <span class="ser">Im Jahr 2026?</span></h1>
+        <p class="lead">
+          Ja. Das Postfach einer Geschäftsführerin bekommt am Tag hundert Mails und zwei Briefe. Einer davon ist eine
+          Rechnung. Der andere wird gelesen, wenn schon in der ersten Zeile steht, dass er für genau diese Firma
+          geschrieben wurde.
+        </p>
+        <div class="shero-cta">
+          <a class="btn" href="#warteliste">Auf die Warteliste</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="ruled">
+    <div class="wrap">
+      <div class="stage"><Demo kind="letter" /></div>
+      <p class="hint" style="margin-top:14px">Klickbar: links den Empfänger wechseln oder den Text anders formulieren lassen.</p>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap prose-col">
+      <h2>Was einen Werbebrief vom Serienbrief trennt</h2>
+      <p>
+        Ein Serienbrief tauscht Anrede und Firmenname. Das merkt jeder nach dem zweiten Satz. Ein Brief aus campaignbench
+        beginnt mit etwas, das nur auf diesen Betrieb zutrifft: der Teamgröße, der Branche, einem Detail von der Website.
+        Die KI schreibt den Einstieg je Empfänger, ihr lest gegen und gebt frei.
+      </p>
+      <h2>Das Beispiel liegt schon bei</h2>
+      <p>
+        Statt ein Angebot zu beschreiben, zeigt der Brief es. Hinter dem QR-Code wartet eine Seite, die für diese eine
+        Firma vorbereitet ist, etwa „Bürokaffee für 9 Leute: 2,2 kg im Monat“. Ein Bild davon steht im Brief, damit klar
+        ist, was der Scan bringt.
+      </p>
+      <p>
+        Jeder Code ist einem Empfänger zugeordnet. Ihr seht, wer gescannt hat, und ruft dort zuerst an. Scans und
+        vereinbarte Termine laufen in dieselbe <a href="/auswertung/">Auswertung</a> wie eure Anzeigen.
+      </p>
+      <h2>Fair bleiben</h2>
+      <p>
+        In jedem Brief steht, woher die Adresse stammt und dass eine kurze Nachricht genügt, um keine Post mehr zu
+        bekommen. Wer widerspricht, wird gesperrt und in keiner späteren Welle angeschrieben.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Fragen zu Werbebriefen" items={faqs} />
+
+  <BetaSection lead="An wen würdet ihr als Erstes schreiben? Erzähl es uns im letzten Feld." source="seo-werbebrief" />
+</SiteLayout>

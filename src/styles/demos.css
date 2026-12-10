@@ -14,7 +14,7 @@
 .side-ai .pulse::after { border-color: var(--signal-400); }
 
 /* Kanal-Chip und KI-Symbol, überall gleich */
-.ch-chip { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 12%, white); letter-spacing: .01em; }
+.ch-chip { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; color: color-mix(in srgb, var(--c) 72%, black); background: color-mix(in srgb, var(--c) 12%, white); letter-spacing: .01em; }
 .ib-ai { flex: none; width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; font-size: 13px; color: #fff; background: linear-gradient(135deg, var(--signal-500), var(--signal-400)); }
 .live-pill { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--mint-700); background: var(--mint-100); }
 .live-pill .pulse { width: 7px; height: 7px; }
@@ -80,7 +80,7 @@
 .ib-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; margin-left: 2px; min-width: 0; }
 .ib-motif { position: relative; display: block; border-radius: 9px; overflow: hidden; box-shadow: 0 1px 2px rgb(23 21 26 / .1), 0 8px 18px -12px rgb(23 21 26 / .4); }
 .ib-status { position: absolute; left: 6px; top: 6px; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 99px; background: rgb(255 255 255 / .92); color: var(--ink-700); }
-.ib-status.st-board { background: var(--mint-600); color: #fff; }
+.ib-status.st-board { background: var(--mint-700); color: #fff; }
 .ib-status.st-arbeit { background: var(--signal-500); color: #fff; }
 .ib-card-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--fg-muted); }
 .ib-round { font-family: var(--mono); }
@@ -327,7 +327,10 @@
 .ib-grid .mot.is-reel { aspect-ratio: 4 / 5; }
 /* Platz für das Status-Etikett über der Headline */
 .ib-motif .mot { padding-top: 22%; }
-@media (max-width: 480px) { .ib-compact .ib-card:nth-child(n+3) { display: none; } }
+@media (max-width: 480px) {
+  .ib-compact .ib-grid { grid-template-columns: minmax(0, 240px); justify-content: center; }
+  .ib-compact .ib-card:nth-child(n+2) { display: none; }
+}
 /* In der kleinen Hero-Fassung sind die Karten zu schmal für Etikett und Headline */
 .ib-compact .ib-status { display: none; }
 .ib-compact .ib-motif .mot { padding-top: 9%; }
