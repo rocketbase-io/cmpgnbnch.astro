@@ -47,7 +47,7 @@
 .mot-logo { position: absolute; left: 7cqi; top: 6.5cqi; z-index: 3; }
 .mot-logo-text { font-size: max(6px, 3.8cqi); font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .5); }
 .kb-logo { display: inline-flex; align-items: center; gap: 1.6cqi; color: #fff; }
-.kb-logo svg { width: max(10px, 8cqi); height: max(10px, 8cqi); flex: none; color: var(--kb-blue, #3554d1); filter: drop-shadow(0 0 0 #fff); }
+.kb-logo svg { width: max(10px, 8cqi); height: max(10px, 8cqi); flex: none; color: var(--kb-blue, #3554d1); }
 .kb-logo b { display: block; font-size: max(6px, 4.4cqi); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .kb-logo small { display: block; font-family: var(--mono); font-size: max(4px, 2.6cqi); letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-top: .6cqi; }
 
@@ -76,7 +76,7 @@
 .mot-dots { position: absolute; right: 7cqi; top: 8cqi; display: flex; gap: 1.4cqi; z-index: 3; }
 .mot-dots i { width: max(3px, 1.8cqi); height: max(3px, 1.8cqi); border-radius: 9px; background: #fff; opacity: .45; box-shadow: 0 0 2px rgb(0 0 0 / .4); }
 .mot-dots i.on { opacity: 1; }
-.mot-play { position: absolute; right: 7cqi; top: 6.5cqi; width: max(14px, 9cqi); height: max(14px, 9cqi); border-radius: 99px; background: rgb(255 255 255 / .28); backdrop-filter: blur(4px); z-index: 3; }
+.mot-play { position: absolute; right: 7cqi; top: 6.5cqi; width: max(14px, 9cqi); height: max(14px, 9cqi); border-radius: 99px; background: rgb(23 21 26 / .45); z-index: 3; }
 .mot-play::after { content: ""; position: absolute; left: 38%; top: 28%; border-left: max(5px, 3.2cqi) solid #fff; border-top: max(3px, 2cqi) solid transparent; border-bottom: max(3px, 2cqi) solid transparent; }
 
 /* ---------- Neue Idee: Material und Prompt rein, drei Vorschläge raus ---------- */

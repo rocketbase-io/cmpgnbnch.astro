@@ -29,8 +29,9 @@ a { color: inherit; }
 /* ---------- Nav ---------- */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(10px);
+  /* Fast deckend statt backdrop-filter: Der Weichzeichner über scrollenden, animierten und
+     3D-gedrehten Flächen ließ die Seite in Chrome und Safari flackern. */
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
   border-bottom: 1px solid var(--rule);
 }
 .nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
@@ -124,7 +125,7 @@ section { padding: 88px 0; }
 .hero::after {
   content: ""; position: absolute; pointer-events: none; width: 720px; height: 720px; right: -160px; top: -260px; border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--spark) 55%, transparent), color-mix(in srgb, var(--signal-200) 30%, transparent) 45%, transparent 68%);
-  filter: blur(20px); opacity: .55;
+  opacity: .5;
 }
 .hero .wrap { position: relative; }
 .hero-grid { display: grid; gap: 48px; align-items: center; }
@@ -238,7 +239,9 @@ section { padding: 88px 0; }
 .ink-band .waitlist-note { color: #8e897f; }
 .ink-band .waitlist-ok { background: #123a2d; color: var(--mint-300); }
 .ink-blobs { position: absolute; inset: 0; pointer-events: none; }
-.ink-blobs i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .45; }
+/* Die Flecken setzen ihre Farbe als background; die Maske macht daraus einen weichen Verlauf.
+   Kein filter: blur – der kostete beim Scrollen jede Menge Rechenzeit. */
+.ink-blobs i { position: absolute; border-radius: 50%; opacity: .5; transform: scale(1.5); -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%); mask-image: radial-gradient(circle, #000 0%, transparent 68%); }
 
 /* privacy cards */
 .priv { display: grid; gap: 0; border: 1px solid #38343d; border-radius: 12px; overflow: hidden; }
@@ -424,7 +427,7 @@ section { padding: 88px 0; }
 
 /* ---------- Startseite: Hero-Magnet, Säulen-Visuals, Fahrplan ---------- */
 .hero-stage .desk-float { width: 290px; }
-.hero-magnet { position: absolute; z-index: 4; width: 140px; height: 140px; left: -96px; top: -92px; transform: rotate(-12deg); filter: drop-shadow(0 14px 18px rgb(23 21 26 / .18)); animation: magnet 4s ease-in-out infinite; pointer-events: none; }
+.hero-magnet { position: absolute; z-index: 4; width: 140px; height: 140px; left: -96px; top: -92px; transform: rotate(-12deg); animation: magnet 4s ease-in-out infinite; pointer-events: none; will-change: transform; }
 @keyframes magnet { 0%, 100% { transform: rotate(-12deg) translateY(0); } 50% { transform: rotate(-8deg) translateY(-6px); } }
 @media (max-width: 1023px) { .hero-magnet { width: 96px; height: 96px; left: auto; right: -6px; top: -54px; } }
 .hero-grid > div:first-child h1 .ser { color: var(--signal-500); }
@@ -494,8 +497,9 @@ section { padding: 88px 0; }
 .team-ads figure:nth-child(odd) .team-frame { transform: rotate(-1.2deg); }
 .team-ads figure:nth-child(even) .team-frame { transform: rotate(1deg) translateY(8px); }
 /* Der Eisberg ist höher als sein Rahmen: erst die Spitze, dann langsam hinab zu „Und darunter?“ */
-.team-frame.pan img { animation: eisberg 9s ease-in-out infinite; }
-@keyframes eisberg { 0%, 22% { object-position: 50% 0%; } 50%, 78% { object-position: 50% 100%; } 100% { object-position: 50% 0%; } }
+.team-frame.pan img { height: auto; object-fit: fill; animation: eisberg 9s ease-in-out infinite; will-change: transform; }
+/* Das Bild ist 9:16, der Rahmen 4:5: 29,7 % der Bildhöhe liegen unter dem Rahmen. */
+@keyframes eisberg { 0%, 22% { transform: translateY(0); } 50%, 78% { transform: translateY(-29.7%); } 100% { transform: translateY(0); } }
 .team-ads figcaption { font-size: 12px; color: var(--fg-muted); margin-top: 14px; }
 .team-funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 40px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); overflow: hidden; }
 @media (max-width: 760px) { .team-funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
