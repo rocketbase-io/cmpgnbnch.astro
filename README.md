@@ -24,6 +24,7 @@ pnpm lint
 | `/ideenboard/` | Ideenboard, Markenkontext, Formate, Posts-Board |
 | `/auswertung/` | Kampagne mit Kennzahlen, Trichter, Vergleich der Tore, Quellen |
 | `/kanaele/` | Eigene Kanäle, beobachtete Profile, Veröffentlichen |
+| `/briefaktionen/` | Der Brief, Schreiben je Empfänger, Versand über LetterXpress mit Vorprüfung, QR-Code verfolgen |
 | `/social-media-posts-mit-ki/`, `/social-media-planen/`, `/meta-anzeigen-auswerten/`, `/werbebrief-mit-qr-code/` | Anwendungsseiten für die Suche, je mit einem Dummy, Fließtext und FAQ (`guideFaqs` in `src/data/faqs.ts`, Links in `guides` in `navigation.ts`) |
 | `/kontakt/` | Kontaktformular |
 | `/impressum/`, `/datenschutz/` | Rechtstexte, Betreiber ist die rocketbase.io software productions GmbH |
@@ -36,26 +37,43 @@ Die Produktansichten sind kein Screenshot. Sie werden im Browser aus Beispieldat
 
 | `kind` | Ansicht | Datei |
 |---|---|---|
+| `compose` | Neue Idee: Fotos, Logo und ein Satz ergeben drei Vorschläge | `compose.ts` |
 | `board` | Ideenboard mit Karten und KI-Chat (Runden, neue Ideen, aufs Posts-Board) | `board.ts` |
 | `posts` | Posts-Board (In Arbeit, Bereit, Veröffentlicht) und Wochenkalender | `posts.ts` |
 | `campaign` | Kampagne: Kennzahlen, Anzeigen sortieren und pausieren, KI-Hinweis | `campaign.ts` |
 | `funnel` | Trichter der Funnel-Seite mit Verlauf je Tag | `funnel.ts` |
 | `channels` | Instagram, Facebook, LinkedIn und beobachtete Profile | `channels.ts` |
-| `letter` | Briefaktion mit Empfängern, persönlichem Brief und QR-Code | `letter.ts` |
+| `letter` | Briefaktion: Empfänger, Verlauf von LetterXpress bis Termin, der Brief mit QR-Code | `letter.ts` |
 
 - Eingebunden mit `<Demo kind="board" />` (`src/components/demo/Demo.astro`), `opts={{ compact: true }}` gibt die kleine Fassung für den Hero.
-- Die Logik liegt in `src/scripts/demo/`, Beispieldaten nur in `data.ts`. `motif.ts` zeichnet die Post-Vorschauen aus Headline, Akzentwort und einer kleinen Illustration.
+- Die Logik liegt in `src/scripts/demo/`, Beispieldaten nur in `data.ts`. `motif.ts` setzt die Post-Vorschauen aus Foto, Logo, Layout und Text zusammen.
 - `DemoTour.astro` setzt mehrere Dummies hinter Tabs in einen App-Rahmen (`AppFrame.astro`).
+
+## Fotos der Dummies
+
+Die Post-Motive der Beispielmarke bestehen aus Stockfotos (`src/assets/demo/`, 800 × 1000 px), dem Kornblume-Logo aus `motif.ts` und drei Layouts (`photo`, `split`, `type`). Die Fotos stammen von Unsplash und stehen unter der Unsplash-Lizenz (kostenlos, auch gewerblich, ohne Pflicht zur Nennung):
+
+| Datei | Fotograf | Quelle |
+|---|---|---|
+| `barista.webp` | Liah Martens | https://unsplash.com/photos/woman-pouring-liquid-on-mug-FYi77wFzOEg |
+| `roester.webp` | Battlecreek Coffee Roasters | https://unsplash.com/photos/man-operating-silver-metal-machine-IbZFP9eAIic |
+| `bohnen.webp` | Scott Soltys-Curry | https://unsplash.com/photos/a-close-up-of-a-machine-making-coffee-beans-_7CVm353m7A |
+| `aufguss.webp` | Jakob Owens | https://unsplash.com/photos/person-pouring-tea-on-black-ceramic-mug-sXmrTBMkj7M |
+| `buero.webp` | Cherrydeck | https://unsplash.com/photos/woman-in-gray-sweater-sitting-beside-woman-in-gray-sweater-MtHiQ8NCIoM |
+| `tasse.webp` | Nathan Dumlao | https://unsplash.com/photos/cappuccino-coffee-in-mug-tA90pRfL2gM |
+| `tuete.webp` | Ben Moreland | https://unsplash.com/photos/black-coffee-beans-pack-O6l12PKoQsc |
+
+Die Ansicht „Neue Idee“ (`compose.ts`) zeigt, was hineingeht (Fotos, Logo, Farben, ein Satz) und was herauskommt (drei Vorschläge je Idee, Texte in `COMPOSE` in `data.ts`).
 
 ## Echte Zahlen und Motive
 
-Der Abschnitt „Wer dahintersteckt“ (`src/components/site/Team.astro`) zeigt als einziger echte Daten: vier Posts von rocketbase.io (die Astronauten-Posts aus `rcktbs.astro/src/assets/instagram`, verkleinert nach `src/assets/proof/`) und den Trichter der eigenen Funnel-Seiten über 30 Tage. Die Zahlen kommen aus dem Sales-Backend:
+Der Abschnitt „Wer dahintersteckt“ (`src/components/site/Team.astro`) zeigt echte Daten: vier Software-Check-Posts von rocketbase.io (aus `rcktbs.astro/src/assets/instagram`, der Eisberg aus `rcktbs-sales`, verkleinert nach `src/assets/proof/`; der Eisberg fährt per CSS langsam nach unten) und den Trichter der eigenen Funnel-Seiten über 30 Tage. Die Zahlen kommen aus dem Sales-Backend:
 
 ```sh
 curl -H "X-Api-Token: $SALES_API_TOKEN" "$SALES_API_URL/api/website-stats/funnel?days=30"
 ```
 
-`total.visitors`, `contactReached`, `formStarted` und `leads` gemeinsam in `Team.astro` ersetzen und `stand` anpassen. Alle anderen Ansichten bleiben bei der erfundenen Rösterei.
+`total.visitors`, `contactReached`, `formStarted` und `leads` gemeinsam in `Team.astro` ersetzen und `stand` anpassen. Der Brief-Dummy (`letter.ts`) zeigt den echten Brief von rocketbase.io aus der Welle „Beispielangebot“, mit erfundenen Empfängern, Anschriften und Verläufen; echte Empfänger gehören nicht auf die Seite. Alle anderen Ansichten bleiben bei der erfundenen Rösterei.
 
 ## Beta-Fragebogen und Kontakt
 

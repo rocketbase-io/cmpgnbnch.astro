@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/ideenboard/', '/auswertung/', '/kanaele/', '/social-media-posts-mit-ki/', '/social-media-planen/', '/meta-anzeigen-auswerten/', '/werbebrief-mit-qr-code/', '/kontakt/'];
+const PAGES = ['/', '/ideenboard/', '/auswertung/', '/kanaele/', '/briefaktionen/', '/social-media-posts-mit-ki/', '/social-media-planen/', '/meta-anzeigen-auswerten/', '/werbebrief-mit-qr-code/', '/kontakt/'];
 
 test.beforeEach(async ({ page }) => {
   // Keine Zählung und kein Banner in den Tests.

@@ -23,7 +23,7 @@ export const solutions: SolutionLink[] = [
     title: 'Kanäle',
     text: 'Instagram, Facebook und LinkedIn nebeneinander, plus fremde Profile im Blick',
   },
-  { href: '/#brief', title: 'Briefaktionen', text: 'Persönliche Briefe mit Beispiel und QR-Code' },
+  { href: '/briefaktionen/', title: 'Briefaktionen', text: 'Persönliche Briefe über LetterXpress, mit QR-Code zum Nachverfolgen' },
   { href: '#', title: 'Funnel-Seiten', text: 'Landingpages und Quiz aus dem Kampagnen-Briefing', soon: true },
   { href: '#', title: 'Budgetplanung', text: 'Budget auf Monate und Kanäle verteilen', soon: true },
 ];

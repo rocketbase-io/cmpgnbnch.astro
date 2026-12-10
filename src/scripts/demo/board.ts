@@ -55,10 +55,8 @@ export function mountBoard(root: HTMLElement, opts: { compact?: boolean }): void
         ${i.channels.map((c) => `<span class="ch-chip" style="--c:${CHANNELS[c].color}">${CHANNELS[c].short}</span>`).join('')}
         <span class="ib-title">${esc(i.title)}</span>
       </span>
-      <span class="ib-motif">${motifHtml(i.motif, { size: 'sm', format: i.format, slides: i.slides })}
-        <span class="ib-status st-${i.status}">${STATUS[i.status]}</span>
-      </span>
-      <span class="ib-card-foot"><span>${FORMATS[i.format]}${i.slides ? ` · ${i.slides} Slides` : ''}</span><span class="ib-round">Runde ${i.round}</span></span>
+      <span class="ib-motif">${motifHtml(i.motif, { size: 'sm', format: i.format, slides: i.slides })}</span>
+      <span class="ib-card-foot"><span class="ib-status st-${i.status}">${STATUS[i.status]}</span><span class="ib-round">Runde ${i.round}</span></span>
     </button>`;
 
   const renderGrid = () => {

@@ -13,6 +13,7 @@ import { createFAQSchema, createSoftwareSchema } from '@/lib/schema';
 import logoFull from '@/assets/branding/logo-full.svg';
 
 const tour: TourTab[] = [
+  { kind: 'compose', label: 'Neue Idee', title: 'Neue Idee', captionLead: 'Neue Idee', caption: 'Links eure Fotos, euer Logo und die Idee in einem Satz, rechts drei Vorschläge daraus. Wähl ein anderes Foto oder eine andere Idee.' },
   { kind: 'board', label: 'Ideenboard', title: 'Ideenboard · Winter 2026', captionLead: 'Ideenboard', caption: '<span class="hint-mouse">Klick eine Karte an</span><span class="hint-touch">Tipp eine Karte an</span> und nimm rechts einen Vorschlag. Die KI baut eine neue Runde, die alte bleibt erhalten.' },
   { kind: 'posts', label: 'Posts', small: 'Board', title: 'Posts', captionLead: 'Posts-Board', caption: 'Gib einen Entwurf frei und wähl einen Termin. Unter „Bereit“ wartet er, bis er rausgeht, danach kommen die Zahlen von selbst.' },
   { kind: 'campaign', label: 'Kampagne', small: 'Meta', title: 'Kampagnen', captionLead: 'Kampagne', caption: 'Sortier die Anzeigen nach Kosten je Lead und schalte die teuerste ab. Ausgaben kommen aus Meta, Leads von eurer Website.' },
@@ -116,7 +117,8 @@ const roadmap = [
         <h2>Probier es aus. Das hier ist klickbar.</h2>
         <p class="lead">
           Eine erfundene Rösterei im Dezember: Adventskalender, Nikolaus-Aktion, eine Anzeigenwelle für das Kaffee-Abo.
-          Wähl eine Idee und lass sie überarbeiten, plan einen Post ein oder schalte die teuerste Anzeige ab.
+          Gib eine Idee in einem Satz ein und sieh dir drei Vorschläge an, lass einen überarbeiten, plan ihn ein oder
+          schalte die teuerste Anzeige ab.
         </p>
       </div>
       <DemoTour tabs={tour} />
@@ -130,19 +132,16 @@ const roadmap = [
         <span class="eyebrow">Briefaktionen</span>
         <h2>Ein Brief, der zeigt statt erzählt.</h2>
         <p class="lead">
-          Für Firmenkunden wirkt Papier oft besser als der zehnte Post. campaignbench schreibt jeden Brief auf den
-          Empfänger zugeschnitten und legt ein Beispiel bei: eine Seite, die schon für diese Firma ausgerechnet ist. Der
-          QR-Code führt dorthin, und du siehst, wer ihn gescannt hat.
+          Für Firmenkunden wirkt Papier oft besser als der zehnte Post. Das hier ist ein Brief, wie wir ihn selbst
+          verschicken: je Empfänger geschrieben, mit einem Beispiel in dessen Hausfarbe. LetterXpress druckt und
+          frankiert, der QR-Code zeigt, wer gescannt hat.
         </p>
       </div>
       <div class="stage">
         <Demo kind="letter" />
       </div>
-      <ul class="checks brief-checks">
-        <li><span><b>Empfänger aus der Recherche:</b> Firma, Ansprechpartner, Teamgröße. Die KI schreibt den Einstieg so, dass er nur zu diesem Betrieb passt.</span></li>
-        <li><span><b>Beispiel im Brief:</b> ein Screenshot der persönlichen Seite, damit klar ist, was hinter dem Code wartet.</span></li>
-        <li><span><b>Scans und Termine</b> zählen in dieselbe Auswertung wie eure Anzeigen.</span></li>
-      </ul>
+      <p class="hint" style="margin-top:14px">Klickbar: Empfänger wechseln. Empfänger und Verläufe sind erfunden.</p>
+      <a class="btn btn-ghost" style="margin-top:20px" href="/briefaktionen/">Mehr zu Briefaktionen →</a>
     </div>
   </section>
 

@@ -3,14 +3,15 @@
  * „Wer dahintersteckt“: rocketbase nutzt das Werkzeug für die eigenen Kampagnen.
  * Die Zahlen stammen aus dem Sales-Backend (GET /api/website-stats/funnel?days=30),
  * Stand siehe `stand`. Beim Aktualisieren alle vier Werte gemeinsam ersetzen.
- * Die Motive sind echte Posts von rocketbase.io (rcktbs.astro/src/assets/instagram).
+ * Die Motive sind die Software-Check-Posts von rocketbase.io (rcktbs.astro/src/assets/instagram,
+ * der Eisberg aus rcktbs-sales). Der Eisberg ist 9:16 und fährt im 4:5-Rahmen langsam nach unten.
  */
 import { Image } from 'astro:assets';
 import marten from '@/assets/proof/marten-priess.webp';
-import einerKrank from '@/assets/proof/einer-krank.webp';
-import erstPruefen from '@/assets/proof/erst-pruefen.webp';
-import lichtAus from '@/assets/proof/licht-aus.webp';
-import welcheZahl from '@/assets/proof/welche-zahl.webp';
+import scMarten from '@/assets/proof/sc-marten.webp';
+import scEisberg from '@/assets/proof/sc-eisberg.webp';
+import scFragen from '@/assets/proof/sc-vier-fragen.webp';
+import scDatenbank from '@/assets/proof/sc-datenbank-weg.webp';
 
 const stand = '11.11. bis 10.12.2026';
 const funnel = [
@@ -20,10 +21,10 @@ const funnel = [
   { n: 4, label: 'Anfragen' },
 ];
 const ads = [
-  { src: einerKrank, alt: 'Post von rocketbase: Astronaut schwebt im All, 7 Uhr, einer krank', cap: 'Einsatz & Abrechnung' },
-  { src: erstPruefen, alt: 'Post von rocketbase: Astronaut prüft eine Checkliste vor der Rakete, erst prüfen, dann abheben', cap: 'Software-Check' },
-  { src: lichtAus, alt: 'Post von rocketbase: Astronaut schläft, die Zahlen stehen auf dem Nachttisch, Zahlen da, Licht aus', cap: 'Zahlen & Steuerung' },
-  { src: welcheZahl, alt: 'Post von rocketbase: Astronaut zwischen zwei Tabellen, welche Zahl stimmt?', cap: 'Angebot & Kalkulation' },
+  { src: scMarten, alt: 'Post von rocketbase mit Marten Prieß: Hält eure Software, wenn jemand draufschaut?', cap: 'Einzelbild', pan: false },
+  { src: scEisberg, alt: 'Post von rocketbase: Eisberg. Mit KI gebaut? Ihr seht nur die Spitze. Und darunter?', cap: 'Reel', pan: true },
+  { src: scFragen, alt: 'Post von rocketbase: 4 Fragen, die eure KI nie stellt', cap: 'Karussell', pan: false },
+  { src: scDatenbank, alt: 'Post von rocketbase: Datenbank weg. Meldung: ok.', cap: 'Reel', pan: false },
 ];
 ---
 
@@ -45,8 +46,8 @@ const ads = [
         </p>
         <p style="margin-top:16px">
           Wer selbst macht, versteht, warum ein Post ankommt und der nächste verpufft. Und eigene Ideen landen im
-          Motiv, statt in einer Abstimmungsschleife zu versanden. Der Astronaut rechts ist so eine: Er läuft seit
-          Wochen durch unsere Posts für rocketbase.io. Was uns dafür fehlte, war ein Werkzeug. Also haben wir es gebaut.
+          Motiv, statt in einer Abstimmungsschleife zu versanden. Der Eisberg rechts ist so eine, aus unserer
+          Kampagne zum Software-Check. Was uns dafür fehlte, war ein Werkzeug. Also haben wir es gebaut.
         </p>
         <p style="margin-top:16px">
           Die Zahlen darunter lesen wir jede Woche, und sie stehen hier, wie sie sind: Von 66 Leuten am Kontaktschritt
@@ -57,7 +58,9 @@ const ads = [
       <div class="team-ads">
         {ads.map((a) => (
           <figure>
-            <Image src={a.src} alt={a.alt} widths={[240, 480]} sizes="(min-width: 960px) 230px, 45vw" />
+            <div class:list={['team-frame', { pan: a.pan }]}>
+              <Image src={a.src} alt={a.alt} widths={[240, 480, 720]} sizes="(min-width: 960px) 230px, 45vw" />
+            </div>
             <figcaption>{a.cap}</figcaption>
           </figure>
         ))}

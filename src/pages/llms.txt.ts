@@ -22,6 +22,11 @@ const PAGES = [
     title: 'Kanäle',
     text: 'Instagram, Facebook und LinkedIn verbinden, Posts planen und veröffentlichen, Zahlen je Post und Format; fremde öffentliche Profile beobachten (geplant).',
   },
+  {
+    path: 'briefaktionen/',
+    title: 'Briefaktionen',
+    text: 'Persönliche Briefe an Firmenkunden: Einstieg je Empfänger von der KI, Beispiel im Brief, Druck und Versand über LetterXpress mit Vorprüfung der Anschrift, QR-Code je Brief mit eigener Kennung (Scan, Verweildauer, Termin).',
+  },
 ];
 
 export const GET: APIRoute = ({ site }) => {

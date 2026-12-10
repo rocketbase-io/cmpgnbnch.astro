@@ -52,9 +52,12 @@ Quelle: ${base}/auswertung/
 
 ## Briefaktionen
 
-Quelle: ${base}/#brief
+Quelle: ${base}/briefaktionen/
 
-Persönliche Briefe an Firmenkunden, je Empfänger formuliert, mit Screenshot einer für diese Firma vorbereiteten Beispielseite und QR-Code dorthin. Scans und Termine zählen in die Auswertung.
+- Persönliche Briefe an Firmenkunden: Die KI schreibt den Einstieg je Empfänger aus der Website der Firma, eine zweite Prüfung liest gegen, freigegeben wird von euch.
+- Im Brief liegt ein Beispiel, das für diese Firma gebaut ist, mit QR-Code dorthin.
+- Druck und Versand über LetterXpress (Farbe oder schwarz-weiß, ein- oder beidseitig). Vorprüfung: Anschrift im Sichtfenster, Sperrliste.
+- Jeder QR-Code trägt die Kennung seines Empfängers: Scan-Zeitpunkt, Verweildauer, Klicks, Terminbuchung, ohne Cookies. Scans und Termine zählen in die Auswertung.
 
 ## Begleitung
 

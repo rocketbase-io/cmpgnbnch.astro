@@ -2,7 +2,7 @@
 /**
  * Platzhalter für einen klickbaren Dummy. Das Script in src/scripts/demo mountet ihn im Browser.
  */
-export type DemoKind = 'board' | 'posts' | 'campaign' | 'funnel' | 'channels' | 'letter';
+export type DemoKind = 'compose' | 'board' | 'posts' | 'campaign' | 'funnel' | 'channels' | 'letter';
 
 interface Props {
   kind: DemoKind;
@@ -13,6 +13,7 @@ interface Props {
 }
 const { kind, opts, id, class: className } = Astro.props;
 const labels: Record<DemoKind, string> = {
+  compose: 'Beispielansicht: Fotos, Logo und Idee ergeben drei Post-Vorschläge',
   board: 'Beispielansicht: Ideenboard mit KI-Assistent',
   posts: 'Beispielansicht: Posts-Board mit Kalender',
   campaign: 'Beispielansicht: Kampagne mit Kennzahlen und Anzeigen',

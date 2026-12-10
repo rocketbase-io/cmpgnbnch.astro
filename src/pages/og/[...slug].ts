@@ -26,6 +26,7 @@ const PAGES = [
     title: 'Drei Kanäle. Eine Ansicht.',
     description: 'Instagram, Facebook und LinkedIn nebeneinander, plus fremde Profile im Blick.',
   },
+  { slug: 'briefaktionen', eyebrow: 'Briefaktionen', title: 'Ein Brief, der zeigt statt erzählt.', description: 'Je Empfänger geschrieben, über LetterXpress verschickt, per QR-Code nachverfolgt.' },
   { slug: 'social-media-posts-mit-ki', eyebrow: 'Posts mit KI', title: 'Social-Media-Posts mit KI erstellen', description: 'Mit euren Farben, eurem Tonfall und euren Bildern statt jedes Mal bei null.' },
   { slug: 'social-media-planen', eyebrow: 'Planen', title: 'Social Media planen für kleine Unternehmen', description: 'Freigeben, Termin wählen, der Post geht von selbst raus.' },
   { slug: 'meta-anzeigen-auswerten', eyebrow: 'Anzeigen', title: 'Meta-Anzeigen auswerten: Kosten pro Lead', description: 'Ausgaben aus Meta, Anfragen von eurer Website, in einer Zeile.' },

@@ -79,9 +79,9 @@ export function mountChannels(root: HTMLElement, opts: { tab?: Tab }): void {
   const watch = () => `<div class="chn-watch">
       <p class="chn-watch-lead">Fremde Profile, die ihr im Blick behalten wollt: Wettbewerber, Vorbilder, Partner. Öffentlich sichtbare Posts, einmal am Tag abgeholt.</p>
       ${WATCHED.map((w) => {
-        const m: Motif = { kicker: w.name, sub: '', ...w.top };
+        const m: Motif = { kicker: '', sub: '', ...w.top };
         return `<div class="chn-w">
-          <div class="chn-w-thumb">${motifHtml(m, { size: 'xs' })}</div>
+          <div class="chn-w-thumb">${motifHtml(m, { size: 'xs', brand: w.name })}</div>
           <div class="chn-w-main">
             <div class="chn-w-head"><b>${esc(w.name)}</b><span class="ch-chip" style="--c:${CHANNELS[w.ch].color}">${CHANNELS[w.ch].short}</span><small>${esc(w.handle)}</small></div>
             <div class="chn-w-nums"><span><b>${fmt(w.followers)}</b> Follower</span><span><b>${fmt(w.perWeek, 1)}</b> Posts je Woche</span><span><b>${fmt(w.avgLikes)}</b> Likes je Post</span></div>

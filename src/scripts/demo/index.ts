@@ -9,6 +9,7 @@ import { mountCampaign } from './campaign';
 import { mountFunnel } from './funnel';
 import { mountChannels } from './channels';
 import { mountLetter } from './letter';
+import { mountCompose } from './compose';
 
 type Mount = (el: HTMLElement, opts: Record<string, unknown>) => void;
 
@@ -19,6 +20,7 @@ const MOUNTS: Record<string, Mount> = {
   funnel: mountFunnel as Mount,
   channels: mountChannels as Mount,
   letter: mountLetter as Mount,
+  compose: mountCompose as Mount,
 };
 
 function mountAll(scope: ParentNode) {

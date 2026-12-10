@@ -13,7 +13,7 @@ import siteConfig from '@/config/site.config';
 const context = [
   { k: 'Tonfall', v: 'Du-Ansprache, kurze Sätze, ein Augenzwinkern. Keine Superlative, kein „Kaffeegenuss“.' },
   { k: 'Zielgruppen', v: 'Kaffeetrinker im Umkreis von 50 km, Büros mit 5 bis 50 Leuten, Cafés in Norddeutschland.' },
-  { k: 'Marke', v: 'Creme, Kaffeebraun und Orange. Headlines fett, ein Akzentwort in Farbe. Logo unten links.' },
+  { k: 'Marke', v: 'Kornblumenblau, Creme und Espresso. Headlines fett, ein Akzentwort in Farbe. Logo oben links.' },
   { k: 'Nie sagen', v: '„Premium“, „nachhaltig“ ohne Beleg, Preise ohne Versandkosten.' },
   { k: 'Belege', v: 'Röstdatum auf jeder Tüte, 9 Herkunftsländer, Röster Tom seit 2014.' },
 ];
@@ -49,8 +49,9 @@ const schemas = [
         <Crumbs current="Ideenboard" />
         <h1>Sag, was <span class="hl-under">anders</span> werden soll. <span class="ser">Nicht, wie.</span></h1>
         <p class="lead">
-          Jede Idee ist eine Karte mit fertigem Motiv. Du wählst eine aus und schreibst „Headline schärfer“ oder „als
-          Karussell“. Die KI baut eine neue Runde, im Stil eurer Marke, mit euren Bildern. Die alte Runde bleibt liegen.
+          Ihr gebt ein paar Fotos, euer Logo und die Idee in einem Satz. Zurück kommen drei fertige Vorschläge in euren
+          Farben. Gefällt keiner ganz, schreibst du „Headline schärfer“ oder „als Karussell“, und die KI baut eine neue
+          Runde. Die alte bleibt liegen.
         </p>
         <div class="shero-cta">
           <a class="btn" href="#warteliste">Auf die Warteliste</a>
@@ -58,8 +59,8 @@ const schemas = [
         </div>
       </div>
       <div class="shero-stage" style="max-width:1100px">
-        <div class="stage"><Demo kind="board" /></div>
-        <p class="hint" style="justify-content:center;margin:14px 0 28px">Probier es: eine Karte wählen, dann rechts „Headline schärfer“.</p>
+        <div class="stage"><Demo kind="compose" /></div>
+        <p class="hint" style="justify-content:center;margin:14px 0 28px">Probier es: ein anderes Foto oder eine andere Idee wählen.</p>
       </div>
     </div>
   </header>
@@ -73,8 +74,24 @@ const schemas = [
     </div>
   </div>
 
+  <!-- Board -->
+  <section id="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Das Board</span>
+        <h2>Jeder Vorschlag wird eine Karte. Und jede Karte lässt sich weiterdrehen.</h2>
+        <p class="lead">
+          Was dir gefällt, liegt danach auf dem Ideenboard. Dort wählst du eine Karte und schreibst, was anders werden
+          soll. Die KI baut eine neue Runde: anderes Layout, schärfere Headline, anderes Foto.
+        </p>
+      </div>
+      <div class="stage"><Demo kind="board" /></div>
+      <p class="hint" style="margin-top:14px">Probier es: eine Karte wählen, dann rechts „Headline schärfer“.</p>
+    </div>
+  </section>
+
   <!-- 01 Kontext -->
-  <section id="kontext">
+  <section id="kontext" class="ruled">
     <div class="wrap split">
       <div>
         <div class="chapter"><span class="no">01</span><span class="eyebrow">Kontext</span></div>

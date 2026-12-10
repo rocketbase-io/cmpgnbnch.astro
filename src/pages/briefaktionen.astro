@@ -1,0 +1,174 @@
+---
+import { guideFaqs } from '@/data/faqs';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Demo from '@/components/demo/Demo.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import Crumbs from '@/components/site/Crumbs.astro';
+import { createBreadcrumbSchema, createFAQSchema, createSoftwareSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+
+const faqs = guideFaqs['werbebrief-mit-qr-code'];
+
+const preflight = [
+  { ok: true, t: 'Anschrift im Sichtfenster', s: 'LetterXpress liest die Adresse aus dem PDF. Sitzt sie daneben, kommt der Brief zurück.' },
+  { ok: true, t: 'Eine Seite, einseitig, Farbe', s: 'Druckart je Welle: Farbe oder schwarz-weiß, ein- oder beidseitig.' },
+  { ok: true, t: 'QR-Code führt zur richtigen Firma', s: 'Jeder Code trägt die Kennung seines Empfängers.' },
+  { ok: true, t: 'Kein Empfänger auf der Sperrliste', s: 'Wer widersprochen hat, wird übersprungen.' },
+];
+
+const scans = [
+  { firm: 'Kanaltechnik Nordlicht GmbH', scan: 'Fr, 28.11. · 09:14', stay: '2:40 min', did: 'Variante gewechselt', result: 'Termin gebucht', cls: 'hot' },
+  { firm: 'Gerüstbau Elbmarsch GmbH', scan: 'Mo, 01.12. · 16:48', stay: '0:55 min', did: 'Beispiel geöffnet', result: 'anrufen', cls: '' },
+  { firm: 'Elektro Heidekamp GmbH', scan: '—', stay: '—', did: '—', result: 'unterwegs', cls: 'muted' },
+];
+
+const url = `${siteConfig.url}/briefaktionen/`;
+const schemas = [
+  createSoftwareSchema({ name: 'campaignbench Briefaktionen', url }),
+  createFAQSchema(faqs),
+  createBreadcrumbSchema([
+    { name: 'Start', url: `${siteConfig.url}/` },
+    { name: 'Briefaktionen', url },
+  ]),
+];
+---
+
+<SiteLayout
+  title="Briefaktionen: persönliche Briefe mit QR-Code"
+  description="Briefe an Firmenkunden, je Empfänger geschrieben, über LetterXpress gedruckt und verschickt. Der QR-Code im Brief zeigt, wer gescannt und wer einen Termin gebucht hat."
+  extraSchemas={schemas}
+  hasWaitlist
+  accent="flare"
+>
+  <header class="shero">
+    <div class="wrap">
+      <div class="shero-text">
+        <Crumbs current="Briefaktionen" />
+        <h1>Ein Brief, der <span class="hl-under">zeigt</span> <span class="ser">statt erzählt.</span></h1>
+        <p class="lead">
+          Unten liegt ein Brief, wie wir ihn selbst verschicken: an einen Betrieb, mit einem Beispielangebot in dessen
+          Hausfarbe und einem QR-Code dorthin. Geschrieben je Empfänger, gedruckt und frankiert von LetterXpress. Und links
+          daneben steht, was nach dem Einwurf passiert ist.
+        </p>
+        <div class="shero-cta">
+          <a class="btn" href="#warteliste">Auf die Warteliste</a>
+          <a class="btn btn-ghost" href="#tracking">Wie der QR-Code zählt</a>
+        </div>
+      </div>
+      <div class="shero-stage" style="max-width:1100px">
+        <div class="stage"><Demo kind="letter" /></div>
+        <p class="hint" style="justify-content:center;margin:14px 0 28px">
+          Klickbar: Empfänger wechseln. Der Brief ist echt, Empfänger und Verläufe sind erfunden.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="kpis">
+      <div><strong>1 : 1</strong><span>jeder Brief für genau eine Firma</span></div>
+      <div><strong>LetterXpress</strong><span>druckt, kuvertiert, frankiert</span></div>
+      <div><strong>QR je Brief</strong><span>mit eigener Kennung</span></div>
+      <div><strong>Scan → Termin</strong><span>in derselben Auswertung</span></div>
+    </div>
+  </div>
+
+  <!-- 01 Schreiben -->
+  <section>
+    <div class="wrap prose-col">
+      <div class="chapter"><span class="no">01</span><span class="eyebrow">Schreiben</span></div>
+      <h2>Der erste Satz gehört dem Empfänger</h2>
+      <p>
+        Ein Serienbrief tauscht Anrede und Firmenname, und das merkt jeder nach dem zweiten Satz. In campaignbench beginnt
+        jeder Brief mit einer Beobachtung, die nur auf diesen Betrieb zutrifft: was er anbietet, wo bei ihm vermutlich Zeit
+        liegen bleibt. Die KI liest dafür die Website der Firma und schreibt den Einstieg. Eine zweite Prüfung liest
+        gegen, ob jede Behauptung belegt ist.
+      </p>
+      <p>Freigegeben wird von euch. Brief für Brief oder die ganze Welle.</p>
+      <p>
+        Das Beispiel im Brief ist ebenfalls je Empfänger gebaut. Im Brief oben ist es ein Angebot in der Hausfarbe der
+        Firma, bei einer Rösterei wäre es die ausgerechnete Kaffeemenge fürs Büro. Der Empfänger sieht auf einen Blick,
+        dass sich jemand mit ihm beschäftigt hat.
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 Versand -->
+  <section class="ruled" style="background:linear-gradient(var(--paper),var(--hl-soft))">
+    <div class="wrap split">
+      <div>
+        <div class="chapter"><span class="no">02</span><span class="eyebrow">Drucken und verschicken</span></div>
+        <h2>Zur Post geht LetterXpress.</h2>
+        <p class="lead">
+          Ist eine Welle freigegeben, übergibt campaignbench die fertigen PDFs an LetterXpress. Dort werden sie gedruckt,
+          kuvertiert, frankiert und der Post übergeben. Ihr faltet nichts und klebt nichts.
+        </p>
+        <p style="margin-top:16px">
+          Vor dem Versand läuft eine Vorprüfung, und die hat einen handfesten Grund: LetterXpress liest die Anschrift aus
+          dem Sichtfenster des PDFs. Sitzt sie zwei Zentimeter daneben, bezahlt ihr einen Brief, der nie ankommt. Die
+          Prüfung fängt das ab, bevor Geld fließt.
+        </p>
+      </div>
+      <div class="pre">
+        <div class="pre-head"><b>Vorprüfung · Welle „Beispielangebot“</b><span class="live-pill">40 von 40 bestanden</span></div>
+        {preflight.map((p) => (
+          <div class="pre-row"><i aria-hidden="true">✓</i><div><b>{p.t}</b><span>{p.s}</span></div></div>
+        ))}
+        <div class="pre-foot"><span>Testlauf bestanden</span><span class="pre-btn">An LetterXpress übergeben</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Tracking -->
+  <section id="tracking" class="ruled">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="chapter"><span class="no">03</span><span class="eyebrow">QR-Code verfolgen</span></div>
+        <h2>Ihr seht, wer den Brief in der Hand hatte.</h2>
+        <p class="lead">
+          Jeder QR-Code gehört zu genau einem Empfänger. Wird er gescannt, öffnet sich die Seite, die für diese Firma
+          vorbereitet ist, und campaignbench notiert den Moment: wann, wie lange jemand geblieben ist, ob das Beispiel
+          geöffnet und ein Termin gebucht wurde. Das läuft ohne Cookies, die Kennung steckt im Link.
+        </p>
+      </div>
+      <div class="table-card">
+        <table class="tor-table">
+          <thead><tr><th>Empfänger</th><th>Gescannt</th><th class="num">Auf der Seite</th><th>Was passiert ist</th><th>Nächster Schritt</th></tr></thead>
+          <tbody>
+            {scans.map((s) => (
+              <tr class={s.cls === 'muted' ? 'muted' : undefined}>
+                <td><b>{s.firm}</b></td>
+                <td class="mono" style="font-size:13px">{s.scan}</td>
+                <td class="num">{s.stay}</td>
+                <td>{s.did}</td>
+                <td class={s.cls === 'hot' ? 'hot' : undefined}>{s.result}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:15px;max-width:46em">
+        Wer gescannt, aber nichts gebucht hat, ist der beste Anruf des Tages. Scans und Termine zählen in dieselbe
+        <a href="/auswertung/">Auswertung</a> wie eure Anzeigen, damit ihr seht, was ein Termin per Brief kostet und was
+        einer per Instagram.
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 Fair -->
+  <section class="ruled">
+    <div class="wrap prose-col">
+      <div class="chapter"><span class="no">04</span><span class="eyebrow">Fair bleiben</span></div>
+      <h2>Wer keine Post will, bekommt keine mehr</h2>
+      <p>
+        Am Fuß jedes Briefes steht, woher die Adresse stammt und dass eine kurze Nachricht genügt. Ein Widerspruch landet
+        auf der Sperrliste, und die Vorprüfung überspringt diese Firma in jeder späteren Welle.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Fragen zu Briefaktionen" items={faqs} />
+
+  <BetaSection lead="An wen würdet ihr als Erstes schreiben? Erzähl es uns im letzten Feld." source="briefaktionen" blob="flare" />
+</SiteLayout>

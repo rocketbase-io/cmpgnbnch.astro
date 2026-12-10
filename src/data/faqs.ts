@@ -122,7 +122,11 @@ export const guideFaqs: Record<string, FaqItem[]> = {
     },
     {
       question: 'Wer druckt und verschickt die Briefe?',
-      answer: 'Ein Druckdienstleister, an den campaignbench die fertigen PDFs übergibt. Ihr gebt die Welle frei, zur Post müsst ihr nicht.',
+      answer: 'LetterXpress. campaignbench übergibt die fertigen PDFs über eine Schnittstelle, dort werden sie gedruckt, kuvertiert, frankiert und der Post übergeben. Ihr gebt die Welle frei, zur Post müsst ihr nicht.',
+    },
+    {
+      question: 'Was genau wird beim QR-Code erfasst?',
+      answer: 'Der Zeitpunkt des Scans, wie lange jemand auf der Seite war und ob dort etwas angeklickt oder ein Termin gebucht wurde. Zugeordnet wird das über eine Kennung im Link, die zu genau einem Brief gehört. Cookies braucht es dafür nicht.',
     },
     {
       question: 'Wie viele Briefe sind sinnvoll?',
