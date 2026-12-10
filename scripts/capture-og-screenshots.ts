@@ -4,7 +4,7 @@
  * Aufruf:  pnpm og:capture            (alle Seiten)
  *          pnpm og:capture index      (nur einzelne Slugs)
  *
- * Übernommen aus rcktbs.astro. Startet einen eigenen `astro dev` auf einem freien Port
+ * Übernommen aus rcktbs.astro über tmbnch.astro. Startet einen eigenen `astro dev` auf einem freien Port
  * (oder nutzt einen laufenden), fotografiert jede statische Seite und legt sie als
  * public/og-screenshots/<slug>.jpg ab. SEO.astro nimmt diese Bilder automatisch vor dem
  * generierten Template (/og/<slug>.png). Die Bilder werden eingecheckt.
@@ -26,11 +26,10 @@ const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 
 /**
- * Wartezeit nach dem Laden. Die Schnelleingabe auf /projektzeiterfassung/ tippt sich beim
- * ersten Sichtbarwerden selbst vor (gut 4 s); fotografiert wird der Endzustand mit
- * laufendem Timer.
+ * Wartezeit nach dem Laden: Die Dummies bauen sich im Browser auf, die Panels blenden ein
+ * und der Magnet im Hero schwebt; fotografiert wird, wenn alles steht.
  */
-const SETTLE_MS = 5000;
+const SETTLE_MS = 1500;
 
 // Rechtstexte bekommen das generierte Bild mit Titel; ein Screenshot zeigte nur Fließtext.
 const SKIP_PAGES = new Set(['impressum', 'datenschutz']);

@@ -328,3 +328,6 @@
 /* Platz für das Status-Etikett über der Headline */
 .ib-motif .mot { padding-top: 22%; }
 @media (max-width: 480px) { .ib-compact .ib-card:nth-child(n+3) { display: none; } }
+/* In der kleinen Hero-Fassung sind die Karten zu schmal für Etikett und Headline */
+.ib-compact .ib-status { display: none; }
+.ib-compact .ib-motif .mot { padding-top: 9%; }
