@@ -1,0 +1,101 @@
+---
+import { kanaeleFaqs as faqs } from '@/data/faqs';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Demo from '@/components/demo/Demo.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import Crumbs from '@/components/site/Crumbs.astro';
+import { createBreadcrumbSchema, createFAQSchema, createSoftwareSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+
+const url = `${siteConfig.url}/kanaele/`;
+const schemas = [
+  createSoftwareSchema({ name: 'campaignbench Kanäle', url }),
+  createFAQSchema(faqs),
+  createBreadcrumbSchema([
+    { name: 'Start', url: `${siteConfig.url}/` },
+    { name: 'Kanäle', url },
+  ]),
+];
+---
+
+<SiteLayout
+  title="Kanäle: Instagram, Facebook und LinkedIn im Blick"
+  description="Eigene Social-Media-Profile nebeneinander mit Zahlen je Post und Format. Dazu fremde Profile beobachten: was Wettbewerber posten und was dort ankommt."
+  extraSchemas={schemas}
+  hasWaitlist
+  accent="mint"
+>
+  <header class="shero">
+    <div class="wrap">
+      <div class="shero-text">
+        <Crumbs current="Kanäle" />
+        <h1>Drei Kanäle. <span class="hl-under">Eine Ansicht.</span></h1>
+        <p class="lead">
+          Instagram, Facebook und LinkedIn zeigen ihre Zahlen jeweils woanders und jeweils anders. In campaignbench stehen
+          sie nebeneinander, je Post und je Format. Und unter „Beobachtet“ siehst du, was bei den anderen läuft.
+        </p>
+        <div class="shero-cta">
+          <a class="btn" href="#warteliste">Auf die Warteliste</a>
+          <a class="btn btn-ghost" href="#beobachten">Fremde Profile beobachten</a>
+        </div>
+      </div>
+      <div class="shero-stage" style="max-width:1100px">
+        <div class="stage"><Demo kind="channels" /></div>
+        <p class="hint" style="justify-content:center;margin:14px 0 28px">Probier es: zwischen den Kanälen wechseln oder nach „Meiste Aufrufe“ sortieren.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="kpis">
+      <div><strong>IG · FB · LI</strong><span>verbinden und posten</span></div>
+      <div><strong>Je Format</strong><span>Reel, Karussell, Bild im Vergleich</span></div>
+      <div><strong>Täglich</strong><span>neue Zahlen je Post</span></div>
+      <div><strong>Öffentlich</strong><span>was andere posten, ohne Login</span></div>
+    </div>
+  </div>
+
+  <!-- 01 Beobachten -->
+  <section id="beobachten">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="chapter"><span class="no">01</span><span class="eyebrow">Beobachten</span></div>
+        <h2>Was bei den anderen funktioniert.</h2>
+        <p class="lead">
+          Gib einem Wettbewerber, einem Vorbild oder einem Partner einen Platz auf deiner Liste. campaignbench liest die
+          öffentlichen Posts mit, zählt Formate und Likes und fasst zusammen, was dort auffällt. Das landet auf Wunsch als
+          Anregung im Ideenboard.
+        </p>
+      </div>
+      <div class="stage"><Demo kind="channels" opts={{ tab: 'watch' }} /></div>
+      <p class="muted" style="margin-top:14px;font-size:15px">
+        Gelesen wird nur, was ohne Login öffentlich sichtbar ist. Das Beobachten kommt nach den eigenen Kanälen,
+        siehe <a href="/#fahrplan">Fahrplan</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 Veröffentlichen -->
+  <section class="ruled" style="background:linear-gradient(var(--paper),var(--hl-soft))">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="chapter"><span class="no">02</span><span class="eyebrow">Veröffentlichen</span></div>
+        <h2>Einmal freigeben, überall raus.</h2>
+        <p class="lead">
+          Ein Post kann gleichzeitig auf Instagram und Facebook gehen, mit eigenem Text je Kanal. Die Wochenansicht zeigt,
+          wann was geplant ist und wo noch ein Tag frei ist.
+        </p>
+      </div>
+      <div class="stage"><Demo kind="posts" /></div>
+    </div>
+  </section>
+
+  <Faq title="Fragen zu den Kanälen" items={faqs} />
+
+  <BetaSection
+    lead="Welche Kanäle bespielt ihr, und welches Profil würdest du gern im Blick behalten? Schreib es ins letzte Feld."
+    source="kanaele"
+    blob="mint"
+  />
+</SiteLayout>

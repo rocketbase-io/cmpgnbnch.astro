@@ -1,0 +1,218 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import AppFrame from '@/components/demo/AppFrame.astro';
+import Demo from '@/components/demo/Demo.astro';
+import DemoTour, { type TourTab } from '@/components/demo/DemoTour.astro';
+import BetaStart from '@/components/site/BetaStart.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import { startFaqs as faqs } from '@/data/faqs';
+import { createFAQSchema, createSoftwareSchema } from '@/lib/schema';
+import logoFull from '@/assets/branding/logo-full.svg';
+
+const tour: TourTab[] = [
+  { kind: 'board', label: 'Ideenboard', title: 'Ideenboard · Winter 2026', captionLead: 'Ideenboard', caption: '<span class="hint-mouse">Klick eine Karte an</span><span class="hint-touch">Tipp eine Karte an</span> und nimm rechts einen Vorschlag. Die KI baut eine neue Runde, die alte bleibt erhalten.' },
+  { kind: 'posts', label: 'Posts', small: 'Board', title: 'Posts', captionLead: 'Posts-Board', caption: 'Gib einen Entwurf frei und wähl einen Termin. Unter „Bereit“ wartet er, bis er rausgeht, danach kommen die Zahlen von selbst.' },
+  { kind: 'campaign', label: 'Kampagne', small: 'Meta', title: 'Kampagnen', captionLead: 'Kampagne', caption: 'Sortier die Anzeigen nach Kosten je Lead und schalte die teuerste ab. Ausgaben kommen aus Meta, Leads von eurer Website.' },
+  { kind: 'funnel', label: 'Funnel', title: 'Funnel · Probierpaket', captionLead: 'Funnel', caption: 'Wo springen die Leute ab? Klick einen Schritt an, dann erklärt die KI, was dort auffällt.' },
+  { kind: 'channels', label: 'Kanäle', title: 'Kanäle', captionLead: 'Kanäle', caption: 'Eigene Profile nebeneinander, dazu fremde unter „Beobachtet“. Welches Format läuft wo am besten?' },
+];
+
+const icon = (d: string) =>
+  `<svg viewBox="0 0 16 16" fill="none" stroke="#17151a" stroke-width="1.5" aria-hidden="true">${d}</svg>`;
+const features = [
+  { c: 'var(--signal-100)', i: '<rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/>', t: 'Layouts', s: 'Feste Raster für Einzelbild, Karussell und Reel. Die KI füllt sie, statt jedes Mal neu zu gestalten.' },
+  { c: 'var(--flare-100)', i: '<rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="6" cy="7" r="1.5"/><path d="M2.5 12l4-3.5 3 2.5 2-1.5 2 1.5"/>', t: 'Bilderpool', s: 'Eure Fotos und Illustrationen an einem Ort, verschlagwortet, damit die KI das passende Motiv findet.' },
+  { c: 'var(--sun-100)', i: '<path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/>', t: 'Kontext für die KI', s: 'Tonfall, Zielgruppen, verbotene Wörter. Einmal hinterlegt, gilt für jede Idee.' },
+  { c: 'var(--signal-100)', i: '<path d="M3 13V3l10 5z"/>', t: 'Reels aus fertigen Videos', s: 'Video hochladen, Standbild wählen. Titel, Text und Untertitel schreibt die KI aus dem Transkript.' },
+  { c: 'var(--flare-100)', i: '<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h7"/>', t: 'Texte je Kanal', s: 'Ein Motiv, drei Texte: knapp für Instagram, sachlich für LinkedIn, mit Link für Facebook.' },
+  { c: 'var(--sun-100)', i: '<path d="M3 13l3.5-4 2.5 2 4-6"/><path d="M10 5h3v3"/>', t: 'Kennzahlen je Tor', s: 'Mehrere Funnel-Seiten nebeneinander: Besucher, Kontakt, Leads, Scrolltiefe, Zeit auf der Seite.' },
+  { c: 'var(--signal-100)', i: '<path d="M8 2v4M8 10v4M2 8h4M10 8h4"/>', t: 'Verworfen statt gelöscht', s: 'Was nicht passt, landet im Papierkorb mit Grund. So schlägt die KI es nicht wieder vor.' },
+  { c: 'var(--sun-100)', i: '<path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13l.7-4L2.2 6.3l4-.6z"/>', t: 'Saisonboards', s: 'Advent, Ostern, Sommerpause: Boards für wiederkehrende Anlässe, Jahr für Jahr wiederverwendbar.' },
+];
+
+const roadmap = [
+  { when: 'In der Beta', cls: 'now', items: ['Ideenboard mit KI-Runden', 'Posts-Board und Kalender', 'Instagram, Facebook, LinkedIn', 'Kampagnen-Auswertung für Meta', 'Trichter eurer Funnel-Seiten', 'Briefaktionen mit QR-Code'] },
+  { when: 'Als Nächstes', cls: 'next', items: ['Fremde Profile beobachten', 'Funnel-Seiten und Quiz aus dem Kampagnen-Briefing', 'Mehrere Kunden für Agenturen'] },
+  { when: 'Später', cls: 'later', items: ['Budgetplanung über Monate und Kanäle', 'TikTok', 'Google Ads'] },
+];
+---
+
+<SiteLayout
+  title="Die Werkbank für Kampagnen"
+  description="campaignbench entwirft Social-Media-Posts, Webinhalte und Briefaktionen mit KI, plant sie ein und rechnet nach, was jede Kampagne gebracht hat: vom ausgegebenen Euro bis zum Lead."
+  includeOrgSchema
+  extraSchemas={[createSoftwareSchema(), createFAQSchema(faqs)]}
+  hasWaitlist
+>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Die Werkbank für Kampagnen</span>
+        <h1>Marketing, das <span class="ser">anzieht</span>. Und Zahlen, die <span class="hl-under">es beweisen</span>.</h1>
+        <p class="lead">
+          Ideen für Posts, Reels und Briefe entstehen mit KI auf einem Board. Was dir gefällt, planst du ein. Danach
+          zeigt campaignbench, was jeder Euro gebracht hat: Klicks, Besucher, Leads. In einem Werkzeug statt in sechs.
+        </p>
+        <BetaStart style="margin-top:28px" note="Vier Klicks, dann bist du auf der Warteliste. Kein Newsletter." />
+        <div class="facts"><span>Instagram, Facebook, LinkedIn</span><span>Meta-Anzeigen bis zum Lead</span><span>Server in Deutschland</span></div>
+      </div>
+      <div class="hero-stage">
+        <img class="hero-magnet" src={logoFull.src} alt="" width="170" height="170" />
+        <AppFrame title="Ideenboard · Winter 2026" url="app.campaignbench.io/ideenboard" bare>
+          <Demo kind="board" opts={{ compact: true }} />
+        </AppFrame>
+        <Demo kind="campaign" class="desk-float" opts={{ compact: true }} />
+      </div>
+    </div>
+  </header>
+
+  <!-- Drei Säulen -->
+  <section class="ruled">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Was campaignbench macht</span>
+        <h2>Entwerfen, ausspielen, nachrechnen. <span class="ser">An einem Ort.</span></h2>
+        <p class="lead">
+          Heute liegt das Motiv in Canva, der Text in einem Chatfenster, der Plan in Excel und die Zahlen im Ads Manager.
+          Wer wissen will, ob der Adventspost Kunden gebracht hat, klickt sich durch vier Tabs. In campaignbench hängt
+          alles an derselben Karte.
+        </p>
+      </div>
+      <div class="pillars">
+        <a class="pillar" href="/ideenboard/">
+          <span class="num">01</span>
+          <div class="viz pv pv-ideas" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><span class="pv-chat">✦ Headline schärfer?</span></div>
+          <h3>Entwerfen</h3>
+          <p>Ideen als Karten auf einem Board. Die KI schreibt, gestaltet und überarbeitet in Runden, eure Marke und eure Bilder immer im Kontext.</p>
+          <span class="more">Ideenboard <span>→</span></span>
+        </a>
+        <a class="pillar" href="/kanaele/">
+          <span class="num">02</span>
+          <div class="viz pv pv-plan" aria-hidden="true"><b>In Arbeit</b><b>Bereit</b><b class="ok">Live</b><i></i><i></i><i class="ok"></i></div>
+          <h3>Ausspielen</h3>
+          <p>Freigeben, Termin wählen, fertig. Posts gehen zur geplanten Zeit auf Instagram, Facebook und LinkedIn raus, Briefe zur Druckerei.</p>
+          <span class="more">Kanäle <span>→</span></span>
+        </a>
+        <a class="pillar" href="/auswertung/">
+          <span class="num">03</span>
+          <div class="viz pv pv-funnel" aria-hidden="true"><i style="width:92%"></i><i style="width:56%"></i><i style="width:22%" class="hot"></i><i style="width:9%"></i><span>58 Leads · 11,22 € je Stück</span></div>
+          <h3>Nachrechnen</h3>
+          <p>Ausgaben aus Meta, Besucher und Leads von eurer Website, nebeneinander je Anzeige. Die teuerste fällt auf, bevor das Budget weg ist.</p>
+          <span class="more">Auswertung <span>→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produkt-Tour -->
+  <section id="tour" class="ruled" style="background:linear-gradient(var(--paper),var(--neutral-100))">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Produkt-Tour</span>
+        <h2>Probier es aus. Das hier ist klickbar.</h2>
+        <p class="lead">
+          Eine erfundene Rösterei im Dezember: Adventskalender, Nikolaus-Aktion, eine Anzeigenwelle für das Kaffee-Abo.
+          Wähl eine Idee und lass sie überarbeiten, plan einen Post ein oder schalte die teuerste Anzeige ab.
+        </p>
+      </div>
+      <DemoTour tabs={tour} />
+    </div>
+  </section>
+
+  <!-- Briefaktionen -->
+  <section id="brief" class="ruled">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Briefaktionen</span>
+        <h2>Ein Brief, der zeigt statt erzählt.</h2>
+        <p class="lead">
+          Für Firmenkunden wirkt Papier oft besser als der zehnte Post. campaignbench schreibt jeden Brief auf den
+          Empfänger zugeschnitten und legt ein Beispiel bei: eine Seite, die schon für diese Firma ausgerechnet ist. Der
+          QR-Code führt dorthin, und du siehst, wer ihn gescannt hat.
+        </p>
+      </div>
+      <div class="stage">
+        <Demo kind="letter" />
+      </div>
+      <ul class="checks brief-checks">
+        <li><span><b>Empfänger aus der Recherche:</b> Firma, Ansprechpartner, Teamgröße. Die KI schreibt den Einstieg so, dass er nur zu diesem Betrieb passt.</span></li>
+        <li><span><b>Beispiel im Brief:</b> ein Screenshot der persönlichen Seite, damit klar ist, was hinter dem Code wartet.</span></li>
+        <li><span><b>Scans und Termine</b> zählen in dieselbe Auswertung wie eure Anzeigen.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Wie die KI mitarbeitet -->
+  <section id="ki" class="ink-band">
+    <div class="ink-blobs" aria-hidden="true">
+      <i style="width:420px;height:420px;background:var(--signal-600);right:-120px;top:-140px"></i>
+      <i style="width:320px;height:320px;background:var(--flare-500);left:-120px;bottom:-160px"></i>
+    </div>
+    <div class="wrap" style="position:relative">
+      <div class="sec-head">
+        <span class="eyebrow">So arbeitet die KI mit</span>
+        <h2>Sie macht Vorschläge. Du gibst frei.</h2>
+        <p class="lead">
+          campaignbench ist kein Autopilot, der jeden Tag irgendetwas postet. Die KI arbeitet wie eine Kollegin in der
+          Werkstatt: Sie bekommt einen Auftrag, legt das Ergebnis aufs Board und wartet auf dein Okay.
+        </p>
+      </div>
+      <div class="priv">
+        <div><span class="k">kontext</span><strong>Kennt eure Marke, ohne dass du sie erklärst</strong><span>Tonfall, Farben, Zielgruppen und Bilder sind hinterlegt. Ein Satz wie „Headline schärfer“ reicht als Auftrag.</span></div>
+        <div><span class="k">runden</span><strong>Jede Änderung ist eine neue Runde</strong><span>Runde 4 gefällt nicht? Runde 3 ist einen Klick entfernt. Nichts wird überschrieben.</span></div>
+        <div><span class="k">freigabe</span><strong>Nichts geht ohne dich raus</strong><span>Veröffentlicht wird nur, was auf dem Posts-Board freigegeben und eingeplant ist.</span></div>
+        <div><span class="k">zahlen</span><strong>Lernt aus dem, was lief</strong><span>Welche Formate auf welchem Kanal ankommen, fließt in die nächsten Ideen ein.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fahrplan -->
+  <section id="fahrplan" class="ruled">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Fahrplan</span>
+        <h2>Was es gibt, was als Nächstes kommt.</h2>
+        <p class="lead">
+          campaignbench wächst aus einem Werkzeug, mit dem wir unsere eigenen Kampagnen machen. Was in der Beta drin ist,
+          nutzen wir jeden Tag. Den Rest bauen wir in der Reihenfolge, die die Warteliste uns sagt.
+        </p>
+      </div>
+      <div class="road">
+        {roadmap.map((r) => (
+          <div class:list={['road-col', r.cls]}>
+            <span class="road-when">{r.when}</span>
+            <ul>{r.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Weitere Funktionen -->
+  <section class="ruled">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Außerdem drin</span>
+        <h2>Damit die nächste Idee schneller fertig ist als die letzte.</h2>
+      </div>
+      <div class="fgrid">
+        {features.map((f) => (
+          <div>
+            <span class="ic" style={`--c:${f.c}`} set:html={icon(f.i)} />
+            <strong>{f.t}</strong>
+            <span set:html={f.s} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Häufige Fragen" items={faqs} />
+
+  <BetaSection
+    lead="Wir öffnen campaignbench Team für Team. Wer früh dabei ist, bestimmt mit, welche Kanäle und Werkzeuge als Nächstes angebunden werden."
+    source="startseite"
+  />
+</SiteLayout>

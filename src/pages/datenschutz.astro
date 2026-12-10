@@ -1,0 +1,179 @@
+---
+/**
+ * Datenschutzerklärung für campaignbench.io. Grundlage ist die Fassung von rocketbase.io,
+ * gekürzt auf das, was diese Seite tatsächlich einsetzt: Hosting bei Netlify,
+ * Beta-Fragebogen und Kontaktformular (Netlify Functions, Blobs, eigenes CRM), selbst
+ * gehostete Schriften, Meta-Pixel und Conversions API (nur mit Einwilligung) und, sobald
+ * PUBLIC_PLAUSIBLE_SCRIPT_ID gesetzt ist, Plausible. Kommt ein weiterer Dienst dazu,
+ * muss er hier ergänzt werden.
+ */
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import siteConfig from '@/config/site.config';
+
+const plausible = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_ID);
+const meta = Boolean(import.meta.env.PUBLIC_META_PIXEL_ID) && import.meta.env.PUBLIC_CONSENT_ENABLED === 'true';
+---
+
+<SiteLayout
+  title="Datenschutz"
+  description="Datenschutzerklärung von campaignbench.io: welche Daten beim Besuch und beim Eintrag in die Warteliste verarbeitet werden."
+  noindex
+>
+  <section class="ruled" style="border-top:0;padding-top:56px">
+    <div class="wrap legal">
+      <span class="eyebrow">Rechtliches</span>
+      <h1>Datenschutz</h1>
+      <p>
+        Diese Erklärung gilt für die Website campaignbench.io. Für die Anwendung campaignbench selbst gelten eigene
+        Datenschutzhinweise, die Sie mit Ihrem Zugang erhalten.
+      </p>
+
+      <h2>1. Verantwortliche Stelle</h2>
+      <p>
+        {siteConfig.legalName}<br />
+        {siteConfig.address?.street}<br />
+        {siteConfig.address?.zip} {siteConfig.address?.city}<br /><br />
+        Telefon: 04173 21995 20<br />
+        E-Mail: <a href="mailto:info@rocketbase.io">info@rocketbase.io</a>
+      </p>
+      <p>
+        Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die
+        Zwecke und Mittel der Verarbeitung von personenbezogenen Daten entscheidet.
+      </p>
+
+      <h2>2. Ihre Rechte</h2>
+      <p>
+        Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten
+        personenbezogenen Daten. Sie können außerdem die Berichtigung, Einschränkung der Verarbeitung oder Löschung dieser
+        Daten verlangen und einer Verarbeitung auf Grundlage berechtigter Interessen widersprechen. Eine erteilte
+        Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Wenden Sie sich dafür an die oben
+        genannte Adresse oder an <a href="mailto:datenschutz@rocketbase.io">datenschutz@rocketbase.io</a>.
+      </p>
+      <p>Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde zu.</p>
+
+      <h2>3. Hosting und Server-Log-Dateien</h2>
+      <p>
+        Diese Website wird bei Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA gehostet. Beim Aufruf
+        der Seite erhebt Netlify automatisch Informationen in Server-Log-Dateien, die Ihr Browser übermittelt:
+      </p>
+      <ul>
+        <li>Browsertyp und Browserversion</li>
+        <li>verwendetes Betriebssystem</li>
+        <li>Referrer-URL</li>
+        <li>Uhrzeit der Serveranfrage</li>
+        <li>IP-Adresse</li>
+      </ul>
+      <p>
+        Diese Daten dienen dem sicheren und fehlerfreien Betrieb der Website und werden nicht mit anderen Datenquellen
+        zusammengeführt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mit Netlify besteht ein Vertrag zur
+        Auftragsverarbeitung nach Art. 28 DSGVO. Die Datenübermittlung in die USA stützt sich auf das EU-US Data Privacy
+        Framework sowie Standardvertragsklauseln.
+      </p>
+
+      <h2>4. Beta-Fragebogen und Kontaktformular</h2>
+      <p>
+        Wenn Sie den Beta-Fragebogen ausfüllen, speichern wir Ihre Antworten (Teamgröße, bisher genutztes Werkzeug, Ihr
+        Freitext), Ihren Namen, Ihre E-Mail-Adresse und, falls angegeben, Firma und Telefonnummer. Über das
+        Kontaktformular erhalten wir Name, E-Mail-Adresse, Betreff und Nachricht. Mit beiden Formularen speichern wir
+        außerdem, von welcher Seite und über welchen Link (etwa Kampagnenparameter wie utm_source) Sie gekommen sind,
+        die ungefähre Herkunft (Stadt und Land, aus der IP-Adresse abgeleitet, die IP-Adresse selbst speichern wir nicht)
+        sowie die Kennung Ihres Browsers.
+      </p>
+      <p>
+        Die Angaben werden von einer Netlify Function entgegengenommen, als Sicherung in Netlify Blobs abgelegt und an
+        unser eigenes Kundenverwaltungssystem übertragen, das wir auf Servern in Deutschland betreiben. Erreicht ein
+        Eintrag dieses System nicht, kann er zusätzlich per E-Mail über den Dienst Plunk an uns gehen. Wir nutzen die
+        Daten, um Ihnen einen Zugang zur Beta anzubieten, Ihre Anfrage zu beantworten und um auszuwerten, welche
+        Anforderungen Teams an campaignbench haben. Einen Newsletter versenden wir darüber nicht.
+      </p>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf eine Nutzung von campaignbench zielt, sonst
+        unser berechtigtes Interesse an der Bearbeitung von Anfragen nach Art. 6 Abs. 1 lit. f DSGVO. Sie können der
+        Verarbeitung jederzeit per E-Mail widersprechen; wir löschen Ihre Angaben dann. Ansonsten löschen wir sie, sobald
+        der Zweck erledigt ist, spätestens zwei Jahre nach dem letzten Kontakt, soweit keine gesetzlichen
+        Aufbewahrungspflichten bestehen.
+      </p>
+
+      <h2>5. Cookies, Schriften und Analyse</h2>
+      {
+        meta ? (
+          <p>
+            Ohne Ihre Einwilligung setzt diese Website keine Cookies. Ihre Entscheidung im Cookie-Banner speichern wir im
+            lokalen Speicher Ihres Browsers (Art. 6 Abs. 1 lit. c DSGVO, § 25 Abs. 2 Nr. 2 TDDDG). Über „Cookie-Einstellungen“
+            im Fuß jeder Seite können Sie sie jederzeit ändern oder widerrufen. Schriften werden von unserem eigenen Server
+            ausgeliefert; dabei wird keine Verbindung zu Google Fonts oder anderen Drittanbietern aufgebaut.
+          </p>
+        ) : (
+          <p>
+            Diese Website setzt keine Cookies. Schriften werden von unserem eigenen Server ausgeliefert; dabei wird keine
+            Verbindung zu Google Fonts oder anderen Drittanbietern aufgebaut.
+          </p>
+        )
+      }
+      {
+        plausible ? (
+          <>
+            <h3>Plausible Analytics</h3>
+            <p>
+              Um zu verstehen, welche Seiten gelesen werden, zählen wir Seitenaufrufe mit Plausible Analytics. Anbieter ist
+              die Plausible Insights OÜ, Västriku tn 2, 50403 Tartu, Estland. Die Daten werden auf Servern in der
+              Europäischen Union verarbeitet.
+            </p>
+            <p>
+              Plausible setzt keine Cookies und speichert nichts auf Ihrem Gerät. Erfasst werden die aufgerufene Seite, die
+              verweisende Seite, Browser, Betriebssystem, Gerätetyp und das Land. Aus IP-Adresse und Browserkennung bildet
+              Plausible eine Kennung, die täglich wechselt; die IP-Adresse selbst wird nicht gespeichert. Ein Rückschluss auf
+              Ihre Person ist so nicht möglich. Tragen Sie sich in die Warteliste ein, zählt Plausible das als Ereignis
+              zusammen mit der Stelle auf der Seite, Ihre E-Mail-Adresse geht nicht an Plausible.
+            </p>
+            <p>
+              Rechtsgrundlage ist unser berechtigtes Interesse an einer Reichweitenmessung nach Art. 6 Abs. 1 lit. f DSGVO. Mit
+              Plausible besteht ein Vertrag zur Auftragsverarbeitung. Weitere Informationen:{' '}
+              <a href="https://plausible.io/data-policy" target="_blank" rel="noopener noreferrer">
+                plausible.io/data-policy
+              </a>
+              .
+            </p>
+          </>
+        ) : (
+          <p>Analysedienste setzen wir nicht ein.</p>
+        )
+      }
+
+      {
+        meta && (
+          <>
+            <h3>Meta-Pixel und Conversions API (Facebook / Instagram)</h3>
+            <p>
+              Mit Ihrer Einwilligung verwenden wir das Meta-Pixel und die Conversions API. Anbieter ist die Meta Platforms
+              Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Damit messen wir, ob Besucher, die über eine unserer
+              Anzeigen auf Facebook oder Instagram kommen, sich für die Beta anmelden. Das Pixel setzt dafür Cookies von Meta.
+            </p>
+            <p>
+              Melden Sie sich über den Beta-Fragebogen an, übermitteln wir dieses Ereignis zusätzlich direkt von unserem
+              Server an Meta. E-Mail-Adresse, Telefonnummer und Name werden dabei vor der Übertragung mit SHA-256
+              pseudonymisiert (gehasht); dazu kommen IP-Adresse, Browserkennung und, nur mit Ihrer Einwilligung, die
+              Meta-Cookies.
+            </p>
+            <p>
+              Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Sie können sie
+              jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen“ widerrufen. Die Datenübermittlung erfolgt
+              teilweise in die USA; Meta ist unter dem EU-US Data Privacy Framework zertifiziert, ergänzend bestehen
+              Standardvertragsklauseln. Weitere Informationen:{' '}
+              <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">
+                facebook.com/privacy/policy
+              </a>
+              .
+            </p>
+          </>
+        )
+      }
+
+      <h2>6. SSL- bzw. TLS-Verschlüsselung</h2>
+      <p>
+        Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen
+        Sie daran, dass die Adresszeile des Browsers mit „https://“ beginnt.
+      </p>
+    </div>
+  </section>
+</SiteLayout>

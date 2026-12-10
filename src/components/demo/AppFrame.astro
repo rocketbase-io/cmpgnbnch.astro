@@ -1,0 +1,56 @@
+---
+/**
+ * Browser-Rahmen mit App-Sidebar wie im Sales-Tool: Workspace, Status der KI-Werkstatt, Navigation.
+ */
+interface Props {
+  url?: string;
+  title?: string;
+  /** Aktiver Eintrag der Sidebar (Schlüssel aus NAV) */
+  active?: string;
+  minHeight?: number;
+  /** Ohne Sidebar, etwa für schmale Bühnen */
+  bare?: boolean;
+  class?: string;
+}
+const { url = 'app.campaignbench.io/ideenboard', title, active = 'board', minHeight, bare = false, class: className } = Astro.props;
+
+const NAV = [
+  { key: 'board', label: 'Ideenboard', icon: '<path d="M8 2.5a4 4 0 00-2.2 7.3V11h4.4V9.8A4 4 0 008 2.5zM6.2 13.5h3.6"/>' },
+  { key: 'posts', label: 'Posts', icon: '<rect x="2" y="2.5" width="4" height="11" rx="1"/><rect x="7.5" y="2.5" width="4" height="7" rx="1"/><path d="M13.5 2.5v6"/>' },
+  { key: 'campaign', label: 'Kampagnen', icon: '<path d="M2.5 6.5v3l7 3v-9zM9.5 4.5l3-1.5v10l-3-1.5M4.5 10l1 3.5"/>' },
+  { key: 'funnel', label: 'Funnel', icon: '<path d="M2 3h12l-4.5 5v5l-3-1.5V8z"/>' },
+  { key: 'channels', label: 'Kanäle', icon: '<circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c2 2 2 9 0 11M8 2.5c-2 2-2 9 0 11"/>' },
+  { key: 'letter', label: 'Briefe', icon: '<rect x="2" y="3.5" width="12" height="9" rx="1.2"/><path d="M2.5 4l5.5 4.5L13.5 4"/>' },
+];
+---
+
+<div class:list={['app-frame', className]}>
+  <div class="app-chrome" aria-hidden="true"><i></i><i></i><i></i><div class="url">{url}</div></div>
+  <div class="app-band"></div>
+  <div class:list={['app-body', { bare }]} style={minHeight ? `min-height:${minHeight}px` : undefined}>
+    {!bare && (
+      <aside class="app-side" aria-hidden="true">
+        <div class="ws"><span class="ws-logo">RK</span>Rösterei Kornblume</div>
+        <div class="side-ai">
+          <div class="t"><span class="pulse"></span>KI-Werkstatt</div>
+          <div class="d">arbeitet an 2 Aufträgen</div>
+        </div>
+        {NAV.map((n) => (
+          <div class:list={['item', { on: n.key === active }]} data-nav={n.key}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" set:html={n.icon} />
+            {n.label}
+          </div>
+        ))}
+      </aside>
+    )}
+    <div class="app-main">
+      {title && (
+        <div class="app-toolbar">
+          <span class="title" data-title-slot>{title}</span>
+          <slot name="toolbar" />
+        </div>
+      )}
+      <slot />
+    </div>
+  </div>
+</div>

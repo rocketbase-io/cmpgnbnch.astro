@@ -1,0 +1,141 @@
+---
+import { ideenFaqs as faqs } from '@/data/faqs';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Demo from '@/components/demo/Demo.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import Crumbs from '@/components/site/Crumbs.astro';
+import { createBreadcrumbSchema, createFAQSchema, createSoftwareSchema } from '@/lib/schema';
+import { IDEAS } from '@/scripts/demo/data';
+import { motifHtml } from '@/scripts/demo/motif';
+import siteConfig from '@/config/site.config';
+
+const context = [
+  { k: 'Tonfall', v: 'Du-Ansprache, kurze Sätze, ein Augenzwinkern. Keine Superlative, kein „Kaffeegenuss“.' },
+  { k: 'Zielgruppen', v: 'Kaffeetrinker im Umkreis von 50 km, Büros mit 5 bis 50 Leuten, Cafés in Norddeutschland.' },
+  { k: 'Marke', v: 'Creme, Kaffeebraun und Orange. Headlines fett, ein Akzentwort in Farbe. Logo unten links.' },
+  { k: 'Nie sagen', v: '„Premium“, „nachhaltig“ ohne Beleg, Preise ohne Versandkosten.' },
+  { k: 'Belege', v: 'Röstdatum auf jeder Tüte, 9 Herkunftsländer, Röster Tom seit 2014.' },
+];
+
+const gallery = [
+  { idea: IDEAS[0], cap: 'Einzelbild', note: 'Runde 3, auf dem Posts-Board' },
+  { idea: IDEAS[1], cap: 'Karussell', note: '6 Slides, Runde 2' },
+  { idea: IDEAS[2], cap: 'Reel', note: 'Hook in den ersten 2 Sekunden' },
+  { idea: IDEAS[3], cap: 'LinkedIn-Karussell', note: 'sachlicher Ton für Büros' },
+];
+
+const url = `${siteConfig.url}/ideenboard/`;
+const schemas = [
+  createSoftwareSchema({ name: 'campaignbench Ideenboard', url }),
+  createFAQSchema(faqs),
+  createBreadcrumbSchema([
+    { name: 'Start', url: `${siteConfig.url}/` },
+    { name: 'Ideenboard', url },
+  ]),
+];
+---
+
+<SiteLayout
+  title="Ideenboard: Posts mit KI entwerfen"
+  description="Ideen für Posts, Karussells und Reels als Karten auf einem Board. Die KI kennt eure Marke, überarbeitet in Runden und legt fertige Entwürfe aufs Posts-Board."
+  extraSchemas={schemas}
+  hasWaitlist
+  accent="signal"
+>
+  <header class="shero">
+    <div class="wrap">
+      <div class="shero-text">
+        <Crumbs current="Ideenboard" />
+        <h1>Sag, was <span class="hl-under">anders</span> werden soll. <span class="ser">Nicht, wie.</span></h1>
+        <p class="lead">
+          Jede Idee ist eine Karte mit fertigem Motiv. Du wählst eine aus und schreibst „Headline schärfer“ oder „als
+          Karussell“. Die KI baut eine neue Runde, im Stil eurer Marke, mit euren Bildern. Die alte Runde bleibt liegen.
+        </p>
+        <div class="shero-cta">
+          <a class="btn" href="#warteliste">Auf die Warteliste</a>
+          <a class="btn btn-ghost" href="#kontext">Wie die KI eure Marke kennt</a>
+        </div>
+      </div>
+      <div class="shero-stage" style="max-width:1100px">
+        <div class="stage"><Demo kind="board" /></div>
+        <p class="hint" style="justify-content:center;margin:14px 0 28px">Probier es: eine Karte wählen, dann rechts „Headline schärfer“.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="kpis">
+      <div><strong>3 Formate</strong><span>Einzelbild, Karussell, Reel</span></div>
+      <div><strong>3 Kanäle</strong><span>Instagram, Facebook, LinkedIn</span></div>
+      <div><strong>∞ Runden</strong><span>jede Fassung bleibt erhalten</span></div>
+      <div><strong>1 Klick</strong><span>von der Idee aufs Posts-Board</span></div>
+    </div>
+  </div>
+
+  <!-- 01 Kontext -->
+  <section id="kontext">
+    <div class="wrap split">
+      <div>
+        <div class="chapter"><span class="no">01</span><span class="eyebrow">Kontext</span></div>
+        <h2>Einmal erklärt, für jede Idee gemerkt.</h2>
+        <p class="lead">
+          Ein Chatfenster fängt jedes Mal bei null an. Im Ideenboard liegt der Kontext eurer Marke fest: wie ihr schreibt,
+          für wen, in welchen Farben, und was nie auf einem Post stehen darf.
+        </p>
+        <ul class="checks">
+          <li><span><b>Bilderpool:</b> eure Fotos und Illustrationen, aus denen die KI Motive baut.</span></li>
+          <li><span><b>Layouts:</b> feste Raster je Format, damit der Feed aussieht wie aus einem Guss.</span></li>
+          <li><span><b>Verworfen:</b> abgelehnte Ideen mit Grund. Die kommen nicht wieder.</span></li>
+        </ul>
+      </div>
+      <div class="ctx-list">
+        {context.map((c) => <div><b>{c.k}</b><span>{c.v}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Formate -->
+  <section class="ruled" style="background:linear-gradient(var(--paper),var(--hl-soft))">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="chapter"><span class="no">02</span><span class="eyebrow">Formate</span></div>
+        <h2>Ein Motiv, passend für jeden Kanal.</h2>
+        <p class="lead">
+          Aus einer Idee werden ein Einzelbild für den Feed, ein Reel für Instagram und Facebook und ein sachlicheres
+          Karussell für LinkedIn. Die Texte dazu schreibt die KI je Kanal: knapp, mit Hashtags oder mit Link.
+        </p>
+      </div>
+      <div class="mot-gallery">
+        {gallery.map((g) => (
+          <figure>
+            <div class="frame" set:html={motifHtml(g.idea.motif, { size: 'md', format: g.idea.format, slides: g.idea.slides })} />
+            <figcaption><b>{g.cap}</b> · {g.note}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Posts-Board -->
+  <section class="ruled">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="chapter"><span class="no">03</span><span class="eyebrow">Posts-Board</span></div>
+        <h2>Vom Board in den Kalender.</h2>
+        <p class="lead">
+          Was dir gefällt, wandert aufs Posts-Board. Dort gibst du frei und wählst einen Termin, danach geht der Post von
+          selbst raus. Sobald er live ist, stehen Aufrufe, Likes und Speicherungen auf derselben Karte.
+        </p>
+      </div>
+      <div class="stage"><Demo kind="posts" /></div>
+    </div>
+  </section>
+
+  <Faq title="Fragen zum Ideenboard" items={faqs} />
+
+  <BetaSection
+    lead="Erzähl uns, womit du heute deine Posts baust. Daran sehen wir, welche Vorlagen und Formate wir zuerst brauchen."
+    source="ideenboard"
+  />
+</SiteLayout>

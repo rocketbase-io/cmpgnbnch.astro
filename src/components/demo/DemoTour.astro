@@ -1,0 +1,47 @@
+---
+/**
+ * Tab-Leiste plus App-Rahmen mit mehreren Dummies. Die Tabs schalten Panel, Titel,
+ * aktiven Sidebar-Eintrag und Bildunterschrift.
+ */
+import AppFrame from './AppFrame.astro';
+import Demo, { type DemoKind } from './Demo.astro';
+
+export interface TourTab {
+  kind: DemoKind;
+  label: string;
+  small?: string;
+  title: string;
+  /** Darf HTML enthalten, z. B. .hint-mouse / .hint-touch */
+  caption: string;
+  captionLead: string;
+  opts?: Record<string, unknown>;
+}
+
+interface Props {
+  tabs: TourTab[];
+  url?: string;
+}
+const { tabs, url = 'app.campaignbench.io' } = Astro.props;
+---
+
+<div data-tour>
+  <div class="tour-tabs" role="tablist">
+    {tabs.map((t, i) => (
+      <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} class:list={[{ on: i === 0 }]} data-tab={t.kind} data-title={t.title}>
+        {t.label}{t.small && <small>{t.small}</small>}
+      </button>
+    ))}
+  </div>
+  <AppFrame url={url} title={tabs[0].title} active={tabs[0].kind} minHeight={560}>
+    {tabs.map((t, i) => (
+      <div class:list={['panel', { on: i === 0 }]} data-panel={t.kind} role="tabpanel">
+        <Demo kind={t.kind} opts={t.opts} />
+      </div>
+    ))}
+  </AppFrame>
+  <div class="tour-cap">
+    {tabs.map((t, i) => (
+      <span data-cap={t.kind} hidden={i !== 0}><b>{t.captionLead}:</b> <Fragment set:html={t.caption} /></span>
+    ))}
+  </div>
+</div>

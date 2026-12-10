@@ -1,0 +1,268 @@
+---
+/**
+ * Beta-Fragebogen: vier Klickfragen (zwei mit Mehrfachauswahl), dann Wunsch-Freitext und Kontaktdaten.
+ * Schickt an /api/beta (netlify/functions/beta.ts), von dort ins Sales-Backend.
+ * Fragen und IDs stehen in src/data/beta.ts.
+ */
+import { betaQuestions, betaWishQuestion, BETA_FUNNEL } from '@/data/beta';
+
+interface Props {
+  /** Stelle auf der Seite, geht als `quelle` in die Herkunft */
+  source: string;
+}
+const { source } = Astro.props;
+const total = betaQuestions.length + 1;
+---
+
+<form class="quiz" action="/api/beta" method="POST" data-beta-quiz data-source={source} novalidate>
+  <input type="hidden" name="funnel" value={BETA_FUNNEL} />
+  <input type="hidden" name="answers" value="[]" />
+  <input type="hidden" name="utm" value="{}" />
+  <input type="hidden" name="page" value="" />
+  <p hidden><label>Nicht ausfüllen: <input name="honeypot" tabindex="-1" autocomplete="off" /></label></p>
+
+  <div class="quiz-progress" aria-hidden="true"><b></b></div>
+
+  {
+    betaQuestions.map((q, i) => (
+      <fieldset class="quiz-step" data-step={i} data-qid={q.id} data-question={q.question} data-multi={q.multi ? '' : undefined} hidden={i > 0}>
+        <legend>
+          <span class="quiz-count">
+            Frage {i + 1} von {total}
+          </span>
+          {q.question}
+          {q.hint && <span class="quiz-hint">{q.hint}</span>}
+        </legend>
+        <div class:list={['quiz-options', { multi: q.multi }]}>
+          {q.options.map((o) => (
+            <button type="button" class="quiz-opt" data-oid={o.id} data-label={o.label} data-freetext={o.freetext ? '' : undefined} aria-pressed={q.multi ? 'false' : undefined}>
+              {o.label}
+            </button>
+          ))}
+        </div>
+        {q.options.some((o) => o.freetext) && (
+          <div class="quiz-free" hidden>
+            <input type="text" maxlength="200" placeholder={q.multi ? 'Welche noch?' : 'Was genau?'} aria-label="Ergänzung als Freitext" />
+            {!q.multi && <button type="button" class="btn quiz-next">Weiter</button>}
+          </div>
+        )}
+        {q.multi ? (
+          <div class="quiz-actions">
+            {i > 0 ? <button type="button" class="quiz-back">← Zurück</button> : <span />}
+            <button type="button" class="btn quiz-next" disabled>Weiter</button>
+          </div>
+        ) : (
+          i > 0 && (
+            <button type="button" class="quiz-back">
+              ← Zurück
+            </button>
+          )
+        )}
+      </fieldset>
+    ))
+  }
+
+  <fieldset class="quiz-step" data-step={betaQuestions.length} data-final hidden>
+    <legend>
+      <span class="quiz-count">Frage {total} von {total}</span>
+      {betaWishQuestion.question}
+    </legend>
+    <textarea
+      name="wish"
+      rows="3"
+      maxlength="2000"
+      placeholder="Zum Beispiel: Jede Woche drei Posts bauen, und am Ende weiß keiner, welcher was gebracht hat."
+      aria-label={betaWishQuestion.question}></textarea>
+    <p class="quiz-sub">Und wie erreichen wir dich?</p>
+    <div class="quiz-fields">
+      <input type="text" name="name" required minlength="2" maxlength="100" placeholder="Name" aria-label="Name" autocomplete="name" />
+      <input type="email" name="email" required maxlength="200" placeholder="E-Mail" aria-label="E-Mail" autocomplete="email" />
+      <input type="text" name="company" maxlength="200" placeholder="Firma (optional)" aria-label="Firma" autocomplete="organization" />
+      <input type="tel" name="phone" maxlength="50" placeholder="Telefon (optional)" aria-label="Telefon" autocomplete="tel" />
+    </div>
+    <p class="quiz-error" role="alert" hidden></p>
+    <div class="quiz-actions">
+      <button type="button" class="quiz-back">← Zurück</button>
+      <button type="submit" class="btn">Beta-Platz anfragen</button>
+    </div>
+    <p class="quiz-note">
+      Wir melden uns per Mail, sobald dein Zugang bereit ist. Kein Newsletter. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.
+    </p>
+  </fieldset>
+
+  <div class="quiz-done" role="status" hidden>
+    <b>Danke, du bist dabei.</b>
+    <span>Wir melden uns, sobald ein Platz frei ist. Deine Antworten lesen wir alle, sie bestimmen mit, was wir als Nächstes bauen.</span>
+  </div>
+</form>
+
+<script>
+  import { collectAttribution, newEventId, trackMetaLead, withMetaCookies } from '@/lib/attribution';
+  import { betaWishQuestion } from '@/data/beta';
+  import { track, type TrackEvent } from '@/lib/track';
+
+  const STEP_EVENTS: Record<string, TrackEvent> = { rolle: 'Beta: Rolle', tools: 'Beta: Tools', kanaele: 'Beta: Kanäle', zeit: 'Beta: Zeitaufwand' };
+
+  interface Answer {
+    questionId: string;
+    question: string;
+    optionId: string;
+    answer: string;
+    detail?: string;
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form[data-beta-quiz]').forEach((form) => {
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('.quiz-step')];
+    const bar = form.querySelector<HTMLElement>('.quiz-progress b')!;
+    const error = form.querySelector<HTMLElement>('.quiz-error')!;
+    const answers = new Map<string, Answer>();
+
+    const show = (i: number, focus = true) => {
+      steps.forEach((s, j) => (s.hidden = j !== i));
+      bar.style.width = `${((i + 1) / steps.length) * 100}%`;
+      if (!focus) return;
+      const target = steps[i].querySelector<HTMLElement>('.quiz-opt.on, .quiz-opt, textarea');
+      target?.focus({ preventScroll: true });
+    };
+
+    steps.forEach((step, i) => {
+      const qid = step.dataset.qid;
+      const free = step.querySelector<HTMLElement>('.quiz-free');
+      const done = () => {
+        const a = answers.get(qid!);
+        const ev = STEP_EVENTS[qid!];
+        // Einmal je Seitenaufruf und Frage, auch wenn jemand zurückgeht und neu wählt.
+        if (ev && a) track(ev, { quelle: form.dataset.source || '', [qid!]: a.optionId }, `${form.dataset.source}:${qid}`);
+        show(i + 1);
+      };
+      const freeInput = free?.querySelector('input');
+
+      const opts = [...step.querySelectorAll<HTMLButtonElement>('.quiz-opt')];
+      const nextBtn = step.querySelector<HTMLButtonElement>('.quiz-next');
+
+      if (step.hasAttribute('data-multi')) {
+        // Mehrfachauswahl: Knöpfe schalten um, „Weiter“ übernimmt alle gewählten in eine Antwort.
+        const sync = () => {
+          const on = opts.filter((b) => b.classList.contains('on'));
+          if (nextBtn) nextBtn.disabled = on.length === 0;
+          if (free) free.hidden = !on.some((b) => b.hasAttribute('data-freetext'));
+          if (!on.length) {
+            answers.delete(qid!);
+            return;
+          }
+          answers.set(qid!, {
+            questionId: qid!,
+            question: step.dataset.question!,
+            optionId: on.map((b) => b.dataset.oid).join(','),
+            answer: on.map((b) => b.dataset.label).join(', '),
+          });
+        };
+        opts.forEach((btn) =>
+          btn.addEventListener('click', () => {
+            const on = btn.classList.toggle('on');
+            btn.setAttribute('aria-pressed', String(on));
+            sync();
+            if (on && btn.hasAttribute('data-freetext')) freeInput?.focus();
+          }),
+        );
+        nextBtn?.addEventListener('click', () => {
+          const a = answers.get(qid!);
+          if (!a) return;
+          a.detail = free && !free.hidden ? freeInput?.value.trim() || undefined : undefined;
+          done();
+        });
+        freeInput?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            nextBtn?.click();
+          }
+        });
+      } else {
+        opts.forEach((btn) =>
+          btn.addEventListener('click', () => {
+            opts.forEach((b) => b.classList.toggle('on', b === btn));
+            const answer: Answer = { questionId: qid!, question: step.dataset.question!, optionId: btn.dataset.oid!, answer: btn.dataset.label! };
+            answers.set(qid!, answer);
+            if (btn.hasAttribute('data-freetext') && free) {
+              free.hidden = false;
+              freeInput?.focus();
+              return;
+            }
+            if (free) free.hidden = true;
+            done();
+          }),
+        );
+
+        const next = () => {
+          const a = answers.get(qid!);
+          if (a) a.detail = freeInput?.value.trim() || undefined;
+          done();
+        };
+        nextBtn?.addEventListener('click', next);
+        freeInput?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            next();
+          }
+        });
+      }
+      step.querySelector('.quiz-back')?.addEventListener('click', () => show(i - 1));
+    });
+
+    // Aus dem Hero-Feld vorbefüllt (BetaStart.astro)
+    window.addEventListener('beta:start', (e) => {
+      const email = (e as CustomEvent<string>).detail;
+      const field = form.querySelector<HTMLInputElement>('input[name="email"]');
+      if (field && email) field.value = email;
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const data = new FormData(form);
+      const list = [...answers.values()];
+      const wish = String(data.get('wish') || '').trim();
+      if (wish) list.push({ questionId: betaWishQuestion.id, question: betaWishQuestion.question, optionId: 'freitext', answer: wish });
+      const utm = { ...withMetaCookies(collectAttribution()), quelle: form.dataset.source || '' };
+      const eventId = newEventId();
+      data.set('eventId', eventId);
+      const consent = (window as unknown as { __consentState?: { categories?: Record<string, boolean> } }).__consentState;
+      if (consent?.categories?.marketing) data.set('marketing', '1');
+      data.set('answers', JSON.stringify(list));
+      data.set('utm', JSON.stringify(utm));
+      data.set('page', location.href);
+      data.delete('wish');
+
+      submit.disabled = true;
+      error.hidden = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data });
+        const body = (await res.json().catch(() => ({}))) as { success?: boolean; errors?: Record<string, string[]> };
+        if (!res.ok || !body.success) {
+          error.textContent = body.errors ? Object.values(body.errors).flat().join(' ') : 'Das hat nicht geklappt. Bitte versuch es noch einmal.';
+          error.hidden = false;
+          submit.disabled = false;
+          track('Beta: Fehler', { grund: res.ok ? 'validierung' : `http-${res.status}` });
+          return;
+        }
+        steps.forEach((s) => (s.hidden = true));
+        form.querySelector<HTMLElement>('.quiz-progress')!.hidden = true;
+        form.querySelector<HTMLElement>('.quiz-done')!.hidden = false;
+        trackMetaLead(eventId);
+        track('Beta: Abgeschickt', {
+          quelle: form.dataset.source || '',
+          rolle: answers.get('rolle')?.optionId ?? '',
+          zeit: answers.get('zeit')?.optionId ?? '',
+        });
+      } catch {
+        error.textContent = 'Keine Verbindung. Bitte versuch es noch einmal.';
+        error.hidden = false;
+        submit.disabled = false;
+        track('Beta: Fehler', { grund: 'netzwerk' });
+      }
+    });
+
+    show(0, false);
+  });
+</script>

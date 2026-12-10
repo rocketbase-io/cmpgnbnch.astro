@@ -1,0 +1,54 @@
+---
+import Logo from '@/components/ui/marketing/Logo/Logo.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import siteConfig from '@/config/site.config';
+import { footerColumns } from '@/data/navigation';
+const year = new Date().getFullYear();
+const SOCIAL: Record<string, { label: string; icon: 'linkedin' | 'github' | 'instagram' }> = {
+  'linkedin.com': { label: 'LinkedIn', icon: 'linkedin' },
+  'github.com': { label: 'GitHub', icon: 'github' },
+  'instagram.com': { label: 'Instagram', icon: 'instagram' },
+};
+const social = siteConfig.socialLinks.flatMap((href) => {
+  const hit = Object.entries(SOCIAL).find(([host]) => href.includes(host));
+  return hit ? [{ href, ...hit[1] }] : [];
+});
+const consentEnabled = import.meta.env.PUBLIC_CONSENT_ENABLED === 'true';
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" aria-label="campaignbench Startseite"><Logo /></a>
+        <p class="muted" style="max-width:30em;margin:12px 0 0">
+          Die Werkbank für Kampagnen: entwerfen, einplanen, ausspielen und nachrechnen, was es gebracht hat.
+        </p>
+        {social.length > 0 && (
+          <div class="foot-social">
+            {social.map((l) => (
+              <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`rocketbase.io bei ${l.label}`}>
+                <Icon name={l.icon} size="sm" />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      {footerColumns.map((col) => (
+        <div>
+          <h5>{col.title}</h5>
+          <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} {siteConfig.legalName}</span>
+      {consentEnabled && (
+        <button type="button" class="foot-consent" onclick="window.openConsentSettings && window.openConsentSettings()">
+          Cookie-Einstellungen
+        </button>
+      )}
+      <span>Gebaut in {siteConfig.address?.city}</span>
+    </div>
+  </div>
+</footer>

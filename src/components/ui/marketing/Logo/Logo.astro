@@ -1,0 +1,24 @@
+---
+/**
+ * campaignbench-Logo: Magnet (reduzierte Bildmarke) plus Wortmarke.
+ * Bildmarke: src/assets/branding/logomark.svg (= campaignbench-reduced.svg),
+ * volle Illustration mit Likes, Mail und Play: src/assets/branding/logo-full.svg
+ */
+import siteConfig from '@/config/site.config';
+import logomark from '@/assets/branding/logomark.svg';
+
+interface Props {
+  /** Nur die Bildmarke oder Bildmarke mit Wortmarke */
+  variant?: 'logomark' | 'full';
+  /** Kantenlänge der Bildmarke in px */
+  size?: number;
+  class?: string;
+}
+
+const { variant = 'full', size = 36, class: className } = Astro.props;
+---
+
+<span class:list={['brand', className]}>
+  <img src={logomark.src} alt={variant === 'logomark' ? siteConfig.branding.logo.alt : ''} width={size} height={size} />
+  {variant === 'full' && <span>campaign<b>bench</b></span>}
+</span>

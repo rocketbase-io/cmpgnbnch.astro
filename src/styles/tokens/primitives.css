@@ -1,0 +1,77 @@
+/* =============================================================================
+   campaignbench Primitives ("Magnet")
+   Abgeleitet aus dem Logo (src/assets/branding/logo-full.svg): Magnet-Rot ist die
+   Marke, Orange vom Herz markiert die eine wichtige Zahl, Funken-Gelb ist der
+   Textmarker. Mint heißt nur "läuft / veröffentlicht".
+   ============================================================================= */
+
+:root {
+  /* Ink & Paper */
+  --ink: #17151a;
+  --ink-800: #24212a;
+  --ink-700: #3d3a42;
+  --paper: #fbf9f5;
+  --white: #ffffff;
+
+  /* Warme Neutraltöne */
+  --neutral-100: #f4f1ec;
+  --neutral-200: #ece8e1;
+  --neutral-250: #e9e5de;
+  --neutral-300: #e3dfd7;
+  --neutral-350: #eeebe5;
+  --neutral-400: #d0cbc2;
+  --neutral-500: #bdb8ae;
+  --neutral-600: #8e897f;
+  --neutral-700: #625d55;
+
+  /* Signal (Marke, Magnet-Rot) */
+  --signal-100: #ffe9eb;
+  --signal-200: #ffcbd0;
+  --signal-300: #ff9aa5;
+  --signal-400: #f9505f;
+  --signal-500: #e6031a;
+  --signal-600: #c10216;
+  --signal-700: #a00212;
+
+  /* Flare (Herz-Orange) */
+  --flare-100: #fff0dc;
+  --flare-200: #ffdcad;
+  --flare-300: #fdc070;
+  --flare-400: #f9a53e;
+  --flare-500: #f59319;
+  --flare-600: #c9700a;
+  --flare-700: #8f4f05;
+
+  /* Mint (läuft / veröffentlicht) */
+  --mint-100: #dcf6ea;
+  --mint-200: #b5eed6;
+  --mint-300: #7fdeb8;
+  --mint-400: #44c896;
+  --mint-500: #17b07a;
+  --mint-600: #0f9164;
+  --mint-700: #0b704e;
+
+  /* Spark (Funken-Gelb, Textmarker) */
+  --sun: #fde059;
+  --spark: #fde059;
+  --sun-100: #fff8d4;
+
+  /* Kanalfarben in den Dummies */
+  --ch-ig: #e1306c;
+  --ch-fb: #0060b1;
+  --ch-li: #0a66c2;
+  --ch-web: #7c3aed;
+  --ch-brief: #c07a12;
+
+  /* Brand-Skala für Tailwind (brand-*), auf Signal gemappt */
+  --brand-50: #fff5f6;
+  --brand-100: var(--signal-100);
+  --brand-200: var(--signal-200);
+  --brand-300: var(--signal-300);
+  --brand-400: var(--signal-400);
+  --brand-500: var(--signal-500);
+  --brand-600: var(--signal-600);
+  --brand-700: var(--signal-700);
+  --brand-800: #7d020e;
+  --brand-900: #5c010a;
+}

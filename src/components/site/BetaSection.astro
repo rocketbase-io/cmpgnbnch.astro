@@ -1,0 +1,25 @@
+---
+import BetaQuiz from './BetaQuiz.astro';
+
+interface Props {
+  lead: string;
+  source: string;
+  blob?: 'signal' | 'flare' | 'mint';
+}
+const { lead, source, blob = 'signal' } = Astro.props;
+---
+
+<section id="warteliste" class="ink-band">
+  <div class="ink-blobs" aria-hidden="true">
+    <i style={`width:380px;height:380px;background:var(--${blob}-600);right:10%;top:-200px`}></i>
+    <i style="width:300px;height:300px;background:var(--flare-500);left:-80px;bottom:-200px;opacity:.3"></i>
+  </div>
+  <div class="wrap beta-grid">
+    <div>
+      <span class="eyebrow">Warteliste</span>
+      <h2 style="margin:12px 0 16px">Mach mit, bevor es <span class="ser">fertig</span> ist.</h2>
+      <p class="lead">Vier Klicks und deine Mail-Adresse. {lead}</p>
+    </div>
+    <BetaQuiz source={source} />
+  </div>
+</section>

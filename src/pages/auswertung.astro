@@ -1,0 +1,145 @@
+---
+import { auswertungFaqs as faqs } from '@/data/faqs';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Demo from '@/components/demo/Demo.astro';
+import BetaSection from '@/components/site/BetaSection.astro';
+import Faq from '@/components/site/Faq.astro';
+import Crumbs from '@/components/site/Crumbs.astro';
+import { createBreadcrumbSchema, createFAQSchema, createSoftwareSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+
+const tore = [
+  { name: 'Probierpaket', visits: 1252, start: '684', startP: '54,6 %', form: '133', leads: 58, leadsP: '4,6 %', scroll: '61 %', time: '48 s' },
+  { name: 'Bürokaffee', visits: 312, start: '141', startP: '45,2 %', form: '38', leads: 11, leadsP: '3,5 %', scroll: '54 %', time: '1:12' },
+  { name: 'Adventskalender', visits: 806, start: '—', startP: '', form: '92', leads: 37, leadsP: '4,6 %', scroll: '72 %', time: '39 s' },
+];
+
+const sources = ['Meta-Werbekonto', 'Instagram', 'Facebook-Seite', 'LinkedIn-Seite', 'Eure Website', 'QR-Codes aus Briefen'];
+
+const url = `${siteConfig.url}/auswertung/`;
+const schemas = [
+  createSoftwareSchema({ name: 'campaignbench Auswertung', url }),
+  createFAQSchema(faqs),
+  createBreadcrumbSchema([
+    { name: 'Start', url: `${siteConfig.url}/` },
+    { name: 'Auswertung', url },
+  ]),
+];
+---
+
+<SiteLayout
+  title="Auswertung: vom ausgegebenen Euro bis zum Lead"
+  description="Ausgaben, Impressionen und Klicks aus Meta, Besucher und Leads von eurer Website, nebeneinander je Kampagne und Anzeige. Mit Trichter und Kosten je Lead."
+  extraSchemas={schemas}
+  hasWaitlist
+  accent="flare"
+>
+  <header class="shero">
+    <div class="wrap">
+      <div class="shero-text">
+        <Crumbs current="Auswertung" />
+        <h1>Was hat der Post <span class="hl-under">gebracht</span>? <span class="ser">In Euro.</span></h1>
+        <p class="lead">
+          Der Ads Manager kennt Klicks, eure Website kennt Leads. campaignbench legt beides in eine Zeile, je Anzeige.
+          So steht neben 236,90 € Ausgaben nicht nur „538 Klicks“, sondern „14 Leads, 16,92 € je Stück“.
+        </p>
+        <div class="shero-cta">
+          <a class="btn" href="#warteliste">Auf die Warteliste</a>
+          <a class="btn btn-ghost" href="#trichter">Zum Trichter</a>
+        </div>
+      </div>
+      <div class="shero-stage" style="max-width:1100px">
+        <div class="stage"><Demo kind="campaign" /></div>
+        <p class="hint" style="justify-content:center;margin:14px 0 28px">Probier es: nach „€ je Lead“ sortieren oder eine Anzeige abschalten.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="kpis">
+      <div><strong>8 Stufen</strong><span>von Ausgaben bis Leads in einer Zeile</span></div>
+      <div><strong>€ je Schritt</strong><span>was ein Klick, Besucher, Lead kostet</span></div>
+      <div><strong>Stündlich</strong><span>neue Zahlen aus Meta</span></div>
+      <div><strong>Ohne Cookies</strong><span>Zählung auf eurer Website</span></div>
+    </div>
+  </div>
+
+  <!-- 01 Trichter -->
+  <section id="trichter">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="chapter"><span class="no">01</span><span class="eyebrow">Trichter</span></div>
+        <h2>Wo die Leute aussteigen.</h2>
+        <p class="lead">
+          Jede Funnel-Seite zählt mit, wie weit Besucher kommen: Quiz gestartet, Ergebnis gesehen, Formular angefangen,
+          abgeschickt. Der größte Verlust ist rot markiert, und die KI sagt dazu, woran es liegen könnte.
+        </p>
+      </div>
+      <div class="stage"><Demo kind="funnel" /></div>
+    </div>
+  </section>
+
+  <!-- 02 Je Tor -->
+  <section class="ruled" style="background:linear-gradient(var(--paper),var(--hl-soft))">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="chapter"><span class="no">02</span><span class="eyebrow">Mehrere Seiten</span></div>
+        <h2>Jedes Angebot mit eigenem Tor.</h2>
+        <p class="lead">
+          Ein Tor ist eine Einstiegsseite für ein Angebot, mit eigenen Kampagnen dahinter. So seht ihr nebeneinander, ob
+          das Probierpaket oder der Bürokaffee die günstigeren Leads bringt.
+        </p>
+      </div>
+      <div class="table-card">
+        <table class="tor-table">
+          <thead><tr><th>Tor</th><th class="num">Besucher</th><th class="num">Quiz gestartet</th><th class="num">Formular</th><th class="num">Leads</th><th class="num">Scrolltiefe</th><th class="num">Zeit auf Seite</th></tr></thead>
+          <tbody>
+            {tore.map((t) => (
+              <tr>
+                <td><b>{t.name}</b></td>
+                <td class="num">{t.visits.toLocaleString('de-DE')}</td>
+                <td class="num">{t.start}{t.startP && <small>{t.startP}</small>}</td>
+                <td class="num">{t.form}</td>
+                <td class="num hot">{t.leads}<small>{t.leadsP}</small></td>
+                <td class="num">{t.scroll}</td>
+                <td class="num">{t.time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Quellen -->
+  <section class="ruled">
+    <div class="wrap split">
+      <div>
+        <div class="chapter"><span class="no">03</span><span class="eyebrow">Quellen</span></div>
+        <h2>Alle Zahlen an einem Ort.</h2>
+        <p class="lead">
+          Verbunden wird einmal, danach holt campaignbench die Zahlen selbst. Was aus welcher Quelle stammt, steht an jeder
+          Spalte, damit niemand Meta-Klicks mit Website-Besuchern verwechselt.
+        </p>
+        <ul class="checks">
+          <li><span><b>Kampagnen-Kennung in der URL</b> verbindet Anzeige und Besuch, ohne Cookies.</span></li>
+          <li><span><b>Pausierte Anzeigen</b> zählen in der Summe weiter mit.</span></li>
+          <li><span><b>Budgetplanung</b> über Monate und Kanäle steht auf dem <a href="/#fahrplan">Fahrplan</a>.</span></li>
+        </ul>
+      </div>
+      <div class="ints">
+        {sources.map((s) => <span>{s}</span>)}
+        <span class="soon">Google Ads (bald)</span>
+        <span class="soon">TikTok (bald)</span>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Fragen zur Auswertung" items={faqs} />
+
+  <BetaSection
+    lead="Sag uns, wie viel Zeit ihr heute ins Marketing steckt und wo ihr nachschaut, was es gebracht hat."
+    source="auswertung"
+    blob="flare"
+  />
+</SiteLayout>
