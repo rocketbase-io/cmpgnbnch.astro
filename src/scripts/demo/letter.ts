@@ -45,7 +45,8 @@ const LAYOUTS: Array<{ key: Layout; label: string; hint: string }> = [
   { key: 'kurz', label: 'Kurzbrief', hint: 'Fünf Sätze und der QR-Code' },
 ];
 
-const REST = ['Dachdeckerei Wulf', 'Metallbau Sörensen', 'Tischlerei Aue', 'Sanitär Brookmann', 'Malerbetrieb Hansen'];
+/** Weitere Betriebe im Stapel, nur als Gewerk benannt. */
+const REST = ['Dachdeckerei', 'Metallbau', 'Tischlerei', 'Sanitär und Heizung', 'Malerbetrieb'];
 const TOTAL = 40;
 
 /**

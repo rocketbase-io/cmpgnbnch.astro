@@ -6,7 +6,7 @@ Marketing-Website für campaignbench (campaignbench.io). Astro 7, Tailwind v4, T
 
 - campaignbench ist die vereinfachte, eigenständige Fassung des Sales-Tools unter sales.rocketbase.io: Ideenboard mit KI, Posts-Board, Kampagnen-Auswertung für Meta, Kennzahlen der Funnel-Seiten, Kanäle, Briefaktionen. Code des Tools: `/Users/marten/Development/2026/rcktbs-sales`.
 - Das Produkt ist noch nicht fertig. Die Seite sammelt eine Warteliste. **Nur behaupten, was gebaut oder im Fahrplan steht** (Startseite `#fahrplan`). Funnel-Seiten, Budgetplanung, Beobachten fremder Profile, TikTok und Google Ads sind „als Nächstes“ oder „später“.
-- Beispieldaten gehören zur erfundenen „Rösterei Kornblume“. Keine echten Kunden oder Namen aus dem Sales-Tool auf die Seite. Ausnahmen: `Team.astro` (eigene Posts und Trichterzahlen von rocketbase.io, mit Stand-Datum) und der Brief-Dummy (echter Brief von rocketbase.io, Empfänger erfunden). Siehe README „Echte Zahlen und Motive“.
+- Beispieldaten gehören zur erfundenen „Rösterei Kornblume“. Keine echten Kunden oder Namen aus dem Sales-Tool auf die Seite. Ausnahmen: `Team.astro` (eigene Posts und Trichterzahlen von rocketbase.io, mit Stand-Datum) und der Brief-Dummy (echter Brief von rocketbase.io, Empfänger erfunden). Erfundene Firmen und Personen heißen erkennbar nach Muster („Kanaltechnik Muster GmbH“, „Max Mustermann“, „Rösterei A“), damit keine echte Firma getroffen wird; keine ausgedachten, echt klingenden Namen und keine echten Orte in Anschriften. Siehe README „Echte Zahlen und Motive“.
 
 ## Aufbau
 

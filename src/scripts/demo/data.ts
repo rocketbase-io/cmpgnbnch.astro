@@ -187,7 +187,7 @@ export const COMPOSE: ComposePreset[] = [
   {
     id: 'buero',
     label: 'Bürokaffee-Abo',
-    prompt: 'Wir wollen Büros in Lüneburg für unser Kaffee-Abo gewinnen. Bitte ein Post für LinkedIn.',
+    prompt: 'Wir wollen Büros in unserer Stadt für unser Kaffee-Abo gewinnen. Bitte ein Post für LinkedIn.',
     photo: 'buero',
     variants: [
       { name: 'Foto groß', why: 'Eine Szene aus dem Büro, die Zahl als Aufhänger.', motif: { layout: 'photo', kicker: 'Für Büros', head: '14 Leute, 3 Kilo im Monat.', accent: '3 Kilo', sub: 'So viel trinkt ein durchschnittliches Büro. Und eures?' } },
@@ -310,16 +310,16 @@ export const CHANNEL_DATA: Record<'ig' | 'fb' | 'li', { handle: string; follower
   },
 };
 
-/** Fremde Profile, die beobachtet werden (erfunden) */
+/** Fremde Profile, die beobachtet werden: erfunden und nur mit Buchstaben benannt. */
 export const WATCHED: Array<{ name: string; handle: string; ch: ChannelKey; followers: number; perWeek: number; avgLikes: number; mix: { reel: number; karussell: number; bild: number }; note: string; top: Omit<Motif, 'kicker' | 'sub'> }> = [
-  { name: 'Bohnenwerk Hamburg', handle: '@bohnenwerk', ch: 'ig', followers: 18200, perWeek: 4.5, avgLikes: 410, mix: { reel: 55, karussell: 30, bild: 15 }, note: 'Reels mit Röster-Gesicht laufen dreimal so gut wie Produktfotos.', top: { layout: 'photo', photo: 'roester', head: 'Unser Röster probiert eure Tassen.', accent: 'eure Tassen' } },
-  { name: 'Kaffeekontor Nord', handle: '@kaffeekontor.nord', ch: 'ig', followers: 7400, perWeek: 2, avgLikes: 160, mix: { reel: 20, karussell: 50, bild: 30 }, note: 'Wissens-Karussells werden oft gespeichert, kaum kommentiert.', top: { layout: 'split', photo: 'aufguss', tone: 'night', head: '5 Fehler beim Aufgießen.', accent: '5 Fehler' } },
-  { name: 'Office Coffee Club', handle: 'Office Coffee Club', ch: 'li', followers: 3100, perWeek: 3, avgLikes: 54, mix: { reel: 10, karussell: 60, bild: 30 }, note: 'Posten jeden Dienstag eine Zahl aus Büros. Wird oft geteilt.', top: { layout: 'type', photo: 'buero', tone: 'night', head: 'Kaffee ist Benefit Nr. 2.', accent: 'Nr. 2' } },
+  { name: 'Rösterei A', handle: '@roesterei-a', ch: 'ig', followers: 18200, perWeek: 4.5, avgLikes: 410, mix: { reel: 55, karussell: 30, bild: 15 }, note: 'Reels mit Röster-Gesicht laufen dreimal so gut wie Produktfotos.', top: { layout: 'photo', photo: 'roester', head: 'Unser Röster probiert eure Tassen.', accent: 'eure Tassen' } },
+  { name: 'Rösterei B', handle: '@roesterei-b', ch: 'ig', followers: 7400, perWeek: 2, avgLikes: 160, mix: { reel: 20, karussell: 50, bild: 30 }, note: 'Wissens-Karussells werden oft gespeichert, kaum kommentiert.', top: { layout: 'split', photo: 'aufguss', tone: 'night', head: '5 Fehler beim Aufgießen.', accent: '5 Fehler' } },
+  { name: 'Bürokaffee-Anbieter C', handle: 'Unternehmensseite', ch: 'li', followers: 3100, perWeek: 3, avgLikes: 54, mix: { reel: 10, karussell: 60, bild: 30 }, note: 'Posten jeden Dienstag eine Zahl aus Büros. Wird oft geteilt.', top: { layout: 'type', photo: 'buero', tone: 'night', head: 'Kaffee ist Benefit Nr. 2.', accent: 'Nr. 2' } },
 ];
 
 /* ---------- Briefaktion ----------
    Der Brief ist der echte von rocketbase.io (Welle „Beispielangebot“). Empfänger, Anschriften
-   und Verläufe sind erfunden; echte Empfänger gehören nicht auf die Seite. */
+   und Verläufe sind erfunden und tragen bewusst Muster-Namen, damit keine echte Firma gemeint sein kann. */
 
 export interface LetterStep {
   when: string;
@@ -354,21 +354,21 @@ export interface Letter {
 
 export const LETTERS: Letter[] = [
   {
-    to: 'Herrn Jens Brandt',
-    firm: 'Kanaltechnik Nordlicht GmbH',
-    street: 'Hafenweg 14',
-    city: '21079 Hamburg',
-    salutation: 'Sehr geehrter Herr Brandt',
-    slug: 'kanaltechnik-nordlicht',
+    to: 'Herrn Max Mustermann',
+    firm: 'Kanaltechnik Muster GmbH',
+    street: 'Musterstraße 14',
+    city: '20000 Musterstadt',
+    salutation: 'Sehr geehrter Herr Mustermann',
+    slug: 'kanaltechnik-muster',
     color: '#c8102e',
     subject: 'Beispielangebot: Kamera-Inspektion in Ihren Farben',
     intro: [
-      'wie oft schreiben Sie ein Angebot neu, weil die Verwaltung eine andere Variante möchte? Wir sind rocketbase aus der Metropolregion Hamburg, ein kleines IT-Team, das Abläufe in Betrieben automatisiert, meist zuerst das Angebot. Ich habe ein Beispiel gebaut: ein Angebot von Kanaltechnik Nordlicht an eine Hausverwaltung für 186 m Grundleitung, in Ihren Farben.',
-      'eine Hausverwaltung fragt nach einer Kamerabefahrung, zwei Tage später möchte sie doch das Sanierungskonzept dazu. Schreiben Sie das Angebot dann neu? Wir sind rocketbase, ein kleines IT-Team aus der Metropolregion Hamburg. Ich habe für Kanaltechnik Nordlicht ein Beispiel gebaut, bei dem die Verwaltung die Variante selbst anklickt: 186 m Grundleitung, in Ihren Farben.',
+      'wie oft schreiben Sie ein Angebot neu, weil die Verwaltung eine andere Variante möchte? Wir sind rocketbase aus der Metropolregion Hamburg, ein kleines IT-Team, das Abläufe in Betrieben automatisiert, meist zuerst das Angebot. Ich habe ein Beispiel gebaut: ein Angebot von Kanaltechnik Muster an eine Hausverwaltung für 186 m Grundleitung, in Ihren Farben.',
+      'eine Hausverwaltung fragt nach einer Kamerabefahrung, zwei Tage später möchte sie doch das Sanierungskonzept dazu. Schreiben Sie das Angebot dann neu? Wir sind rocketbase, ein kleines IT-Team aus der Metropolregion Hamburg. Ich habe für Kanaltechnik Muster ein Beispiel gebaut, bei dem die Verwaltung die Variante selbst anklickt: 186 m Grundleitung, in Ihren Farben.',
     ],
-    anchor: 'Kanaltechnik Nordlicht reinigt, befährt und saniert Kanäle und Grundleitungen. Vermutlich wird jede Rückfrage der Verwaltung, ob das Protokoll reicht oder ein Sanierungskonzept dazukommt, ein neues PDF. Aus dem Tiefbau komme ich nicht, denke mich aber gern in solche Abläufe ein und automatisiere, was Zeit kostet.',
-    offerTitle: 'TV-Inspektion Wohnanlage Lindenhof',
-    offerFor: 'für Hausverwaltung Lindholz GmbH',
+    anchor: 'Kanaltechnik Muster reinigt, befährt und saniert Kanäle und Grundleitungen. Vermutlich wird jede Rückfrage der Verwaltung, ob das Protokoll reicht oder ein Sanierungskonzept dazukommt, ein neues PDF. Aus dem Tiefbau komme ich nicht, denke mich aber gern in solche Abläufe ein und automatisiere, was Zeit kostet.',
+    offerTitle: 'TV-Inspektion Wohnanlage Musterhof',
+    offerFor: 'für eine Hausverwaltung',
     tiles: [['25', 'Jahre Tiefbau'], ['50', 'Kollegen'], ['24 h', 'Notdienst'], ['DN 2000', 'max. Nennweite']],
     checks: ['Bericht mit oder ohne Sanierungskonzept? Die Verwaltung klickt', 'Meter mal Satz: Der Preis folgt direkt aus dem Bestandsplan', 'Deckungsbeitrag je Baustein steht fest, bevor es rausgeht'],
     ask: 'Haben Sie 30 Minuten, um mir zu zeigen, wie Sie heute eine Kamerabefahrung kalkulieren? Und ich kann Ihnen sofort zeigen, was möglich ist.',
@@ -382,21 +382,21 @@ export const LETTERS: Letter[] = [
     ],
   },
   {
-    to: 'Frau Katrin Petersen',
-    firm: 'Gerüstbau Elbmarsch GmbH',
-    street: 'Industrieweg 8',
-    city: '21337 Lüneburg',
-    salutation: 'Sehr geehrte Frau Petersen',
-    slug: 'geruestbau-elbmarsch',
+    to: 'Frau Erika Musterfrau',
+    firm: 'Gerüstbau Beispiel GmbH',
+    street: 'Beispielweg 8',
+    city: '21000 Beispielstadt',
+    salutation: 'Sehr geehrte Frau Musterfrau',
+    slug: 'geruestbau-beispiel',
     color: '#1f6f43',
     subject: 'Beispielangebot: Fassadengerüst in Ihren Farben',
     intro: [
-      'wie oft rechnen Sie ein Gerüst neu, weil sich die Standzeit ändert? Wir sind rocketbase aus der Metropolregion Hamburg, ein kleines IT-Team, das Abläufe in Betrieben automatisiert, meist zuerst das Angebot. Ich habe ein Beispiel gebaut: ein Angebot von Gerüstbau Elbmarsch für 420 m² Fassadengerüst, in Ihren Farben.',
-      'der Maler braucht das Gerüst zwei Wochen länger, und Ihr Angebot ist wieder Makulatur. Kommt Ihnen das bekannt vor? Wir sind rocketbase, ein kleines IT-Team aus der Metropolregion Hamburg. Ich habe für Gerüstbau Elbmarsch ein Beispiel gebaut, in dem der Kunde die Standzeit selbst wählt: 420 m² Fassade, in Ihren Farben.',
+      'wie oft rechnen Sie ein Gerüst neu, weil sich die Standzeit ändert? Wir sind rocketbase aus der Metropolregion Hamburg, ein kleines IT-Team, das Abläufe in Betrieben automatisiert, meist zuerst das Angebot. Ich habe ein Beispiel gebaut: ein Angebot von Gerüstbau Beispiel für 420 m² Fassadengerüst, in Ihren Farben.',
+      'der Maler braucht das Gerüst zwei Wochen länger, und Ihr Angebot ist wieder Makulatur. Kommt Ihnen das bekannt vor? Wir sind rocketbase, ein kleines IT-Team aus der Metropolregion Hamburg. Ich habe für Gerüstbau Beispiel ein Beispiel gebaut, in dem der Kunde die Standzeit selbst wählt: 420 m² Fassade, in Ihren Farben.',
     ],
-    anchor: 'Gerüstbau Elbmarsch stellt Fassaden-, Dach- und Sondergerüste. Vermutlich hängt an jeder Verlängerung ein Anruf, eine neue Rechnung im Kopf und ein neues PDF. Vom Gerüstbau verstehe ich wenig, von Abläufen, die sich wiederholen, umso mehr.',
-    offerTitle: 'Fassadengerüst Schulstraße 12',
-    offerFor: 'für Malerbetrieb Hansen',
+    anchor: 'Gerüstbau Beispiel stellt Fassaden-, Dach- und Sondergerüste. Vermutlich hängt an jeder Verlängerung ein Anruf, eine neue Rechnung im Kopf und ein neues PDF. Vom Gerüstbau verstehe ich wenig, von Abläufen, die sich wiederholen, umso mehr.',
+    offerTitle: 'Fassadengerüst Musterstraße 12',
+    offerFor: 'für einen Malerbetrieb',
     tiles: [['420 m²', 'Gerüstfläche'], ['8', 'Wochen Standzeit'], ['2', 'Tage Aufbau'], ['LK 3', 'Lastklasse']],
     checks: ['Standzeit 6, 8 oder 10 Wochen? Der Kunde wählt selbst', 'Quadratmeter mal Satz: Der Preis folgt aus dem Aufmaß', 'Deckungsbeitrag je Position steht fest, bevor es rausgeht'],
     ask: 'Haben Sie 30 Minuten, um mir zu zeigen, wie Sie heute eine Standzeit kalkulieren? Und ich kann Ihnen sofort zeigen, was möglich ist.',
@@ -410,21 +410,21 @@ export const LETTERS: Letter[] = [
     ],
   },
   {
-    to: 'Herrn Tim Albers',
-    firm: 'Elektro Heidekamp GmbH',
-    street: 'Am Bahndamm 22',
-    city: '21244 Buchholz',
-    salutation: 'Sehr geehrter Herr Albers',
-    slug: 'elektro-heidekamp',
+    to: 'Herrn Jan Beispiel',
+    firm: 'Elektro Muster GmbH',
+    street: 'Am Musterplatz 22',
+    city: '22000 Musterhausen',
+    salutation: 'Sehr geehrter Herr Beispiel',
+    slug: 'elektro-muster',
     color: '#0b5cab',
     subject: 'Beispielangebot: Ladeinfrastruktur in Ihren Farben',
     intro: [
-      'wie oft schreiben Sie ein Angebot für Wallboxen neu, weil die Eigentümer doch Lastmanagement wollen? Wir sind rocketbase aus der Metropolregion Hamburg, ein kleines IT-Team, das Abläufe in Betrieben automatisiert, meist zuerst das Angebot. Ich habe ein Beispiel gebaut: ein Angebot von Elektro Heidekamp für 12 Stellplätze in einer Tiefgarage, in Ihren Farben.',
-      'zwölf Stellplätze, drei Eigentümer, vier Meinungen zum Lastmanagement. Wie viele Fassungen Ihres Angebots entstehen dabei? Wir sind rocketbase, ein kleines IT-Team aus der Metropolregion Hamburg. Ich habe für Elektro Heidekamp ein Beispiel gebaut, in dem die Eigentümer die Ausstattung selbst anklicken, in Ihren Farben.',
+      'wie oft schreiben Sie ein Angebot für Wallboxen neu, weil die Eigentümer doch Lastmanagement wollen? Wir sind rocketbase aus der Metropolregion Hamburg, ein kleines IT-Team, das Abläufe in Betrieben automatisiert, meist zuerst das Angebot. Ich habe ein Beispiel gebaut: ein Angebot von Elektro Muster für 12 Stellplätze in einer Tiefgarage, in Ihren Farben.',
+      'zwölf Stellplätze, drei Eigentümer, vier Meinungen zum Lastmanagement. Wie viele Fassungen Ihres Angebots entstehen dabei? Wir sind rocketbase, ein kleines IT-Team aus der Metropolregion Hamburg. Ich habe für Elektro Muster ein Beispiel gebaut, in dem die Eigentümer die Ausstattung selbst anklicken, in Ihren Farben.',
     ],
-    anchor: 'Elektro Heidekamp plant und installiert Ladeinfrastruktur für Wohnanlagen. Vermutlich wird aus jeder Eigentümerversammlung eine neue Variante. Elektriker bin ich nicht, aber wiederkehrende Rechnerei nehme ich Betrieben gern ab.',
-    offerTitle: 'Ladeinfrastruktur Tiefgarage Am Markt',
-    offerFor: 'für WEG Am Markt 3–7',
+    anchor: 'Elektro Muster plant und installiert Ladeinfrastruktur für Wohnanlagen. Vermutlich wird aus jeder Eigentümerversammlung eine neue Variante. Elektriker bin ich nicht, aber wiederkehrende Rechnerei nehme ich Betrieben gern ab.',
+    offerTitle: 'Ladeinfrastruktur Tiefgarage Musterplatz',
+    offerFor: 'für eine Eigentümergemeinschaft',
     tiles: [['12', 'Stellplätze'], ['11 kW', 'je Wallbox'], ['3', 'Bauabschnitte'], ['KfW', 'förderfähig']],
     checks: ['Mit oder ohne Lastmanagement? Die Eigentümer klicken', 'Stellplätze mal Satz: Der Preis folgt aus dem Plan', 'Deckungsbeitrag je Baustein steht fest, bevor es rausgeht'],
     ask: 'Haben Sie 30 Minuten, um mir zu zeigen, wie Sie heute eine Tiefgarage kalkulieren? Und ich kann Ihnen sofort zeigen, was möglich ist.',

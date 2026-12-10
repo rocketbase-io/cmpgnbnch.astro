@@ -78,9 +78,9 @@ test('Ideenboard: Vorschlag erzeugt eine neue Runde', async ({ page }) => {
 test('Briefaktion: Blättern wechselt den Empfänger, Layout ändert den Brief', async ({ page }) => {
   await page.goto('/briefaktionen/');
   const demo = page.locator('[data-demo="letter"]');
-  await expect(demo.locator('.lt-addr')).toContainText('Kanaltechnik Nordlicht');
+  await expect(demo.locator('.lt-addr')).toContainText('Kanaltechnik Muster');
   await demo.locator('[data-step="1"]').click();
-  await expect(demo.locator('.lt-addr')).toContainText('Gerüstbau Elbmarsch');
+  await expect(demo.locator('.lt-addr')).toContainText('Gerüstbau Beispiel');
   await expect(demo.locator('.lt-shot')).toBeVisible();
   await demo.locator('[data-layout="kurz"]').click();
   await expect(demo.locator('.lt-shot')).toHaveCount(0);
