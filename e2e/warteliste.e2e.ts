@@ -74,3 +74,17 @@ test('Ideenboard: Vorschlag erzeugt eine neue Runde', async ({ page }) => {
   await board.getByRole('button', { name: /Headline schärfer/ }).click();
   await expect(board.locator('.ib-card').nth(1).locator('.ib-round')).toHaveText('Runde 3');
 });
+
+test('Briefaktion: Blättern wechselt den Empfänger, Layout ändert den Brief', async ({ page }) => {
+  await page.goto('/briefaktionen/');
+  const demo = page.locator('[data-demo="letter"]');
+  await expect(demo.locator('.lt-addr')).toContainText('Kanaltechnik Nordlicht');
+  await demo.locator('[data-step="1"]').click();
+  await expect(demo.locator('.lt-addr')).toContainText('Gerüstbau Elbmarsch');
+  await expect(demo.locator('.lt-shot')).toBeVisible();
+  await demo.locator('[data-layout="kurz"]').click();
+  await expect(demo.locator('.lt-shot')).toHaveCount(0);
+  // Der Schalter nimmt die gelben Markierungen weg
+  await demo.locator('[data-marks]').uncheck();
+  await expect(demo.locator('.lt-paper')).not.toHaveClass(/marks/);
+});

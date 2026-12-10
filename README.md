@@ -43,7 +43,7 @@ Die Produktansichten sind kein Screenshot. Sie werden im Browser aus Beispieldat
 | `campaign` | Kampagne: Kennzahlen, Anzeigen sortieren und pausieren, KI-Hinweis | `campaign.ts` |
 | `funnel` | Trichter der Funnel-Seite mit Verlauf je Tag | `funnel.ts` |
 | `channels` | Instagram, Facebook, LinkedIn und beobachtete Profile | `channels.ts` |
-| `letter` | Briefaktion: Empfänger, Verlauf von LetterXpress bis Termin, der Brief mit QR-Code | `letter.ts` |
+| `letter` | Briefaktion: Firmenliste, Auftrag und Layout oben, darunter der Stapel zum Durchblättern mit gelb markierten individuellen Stellen und dem Verlauf von LetterXpress bis Termin | `letter.ts` |
 
 - Eingebunden mit `<Demo kind="board" />` (`src/components/demo/Demo.astro`), `opts={{ compact: true }}` gibt die kleine Fassung für den Hero.
 - Die Logik liegt in `src/scripts/demo/`, Beispieldaten nur in `data.ts`. `motif.ts` setzt die Post-Vorschauen aus Foto, Logo, Layout und Text zusammen.
