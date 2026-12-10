@@ -3,14 +3,14 @@
  * „Wer dahintersteckt“: rocketbase nutzt das Werkzeug für die eigenen Kampagnen.
  * Die Zahlen stammen aus dem Sales-Backend (GET /api/website-stats/funnel?days=30),
  * Stand siehe `stand`. Beim Aktualisieren alle vier Werte gemeinsam ersetzen.
- * Die Motive sind echte Anzeigen von rocketbase.io (rcktbs-sales/ads/welle-1).
+ * Die Motive sind echte Posts von rocketbase.io (rcktbs.astro/src/assets/instagram).
  */
 import { Image } from 'astro:assets';
 import marten from '@/assets/proof/marten-priess.webp';
-import rabatt from '@/assets/proof/rabatt.webp';
-import ordner from '@/assets/proof/ordner.webp';
-import krank from '@/assets/proof/krank.webp';
-import aufstellung from '@/assets/proof/aufstellung.webp';
+import einerKrank from '@/assets/proof/einer-krank.webp';
+import erstPruefen from '@/assets/proof/erst-pruefen.webp';
+import lichtAus from '@/assets/proof/licht-aus.webp';
+import welcheZahl from '@/assets/proof/welche-zahl.webp';
 
 const stand = '11.11. bis 10.12.2026';
 const funnel = [
@@ -20,10 +20,10 @@ const funnel = [
   { n: 4, label: 'Anfragen' },
 ];
 const ads = [
-  { src: rabatt, alt: 'Anzeige von rocketbase: 12 % Rabatt, 29 % weniger Gewinn', cap: 'Angebot & Kalkulation' },
-  { src: ordner, alt: 'Anzeige von rocketbase: Sechs Dateien, alle heißen final', cap: 'Angebot & Kalkulation' },
-  { src: krank, alt: 'Anzeige von rocketbase: 06:12, bin krank, wer macht Deichstraße?', cap: 'Einsatz & Abrechnung' },
-  { src: aufstellung, alt: 'Anzeige von rocketbase: Aufstellung Montag, Ingo fällt aus, wer spielt?', cap: 'Einsatz & Abrechnung' },
+  { src: einerKrank, alt: 'Post von rocketbase: Astronaut schwebt im All, 7 Uhr, einer krank', cap: 'Einsatz & Abrechnung' },
+  { src: erstPruefen, alt: 'Post von rocketbase: Astronaut prüft eine Checkliste vor der Rakete, erst prüfen, dann abheben', cap: 'Software-Check' },
+  { src: lichtAus, alt: 'Post von rocketbase: Astronaut schläft, die Zahlen stehen auf dem Nachttisch, Zahlen da, Licht aus', cap: 'Zahlen & Steuerung' },
+  { src: welcheZahl, alt: 'Post von rocketbase: Astronaut zwischen zwei Tabellen, welche Zahl stimmt?', cap: 'Angebot & Kalkulation' },
 ];
 ---
 
@@ -39,20 +39,25 @@ const ads = [
     <div class="team-grid">
       <div>
         <p class="lead">
-          campaignbench entsteht bei rocketbase in Winsen (Luhe). Wir bauen seit 2015 Software für Betriebe und hatten
-          für Marketing nie eine eigene Abteilung. Also haben wir uns das Werkzeug gebaut, das uns fehlte.
+          campaignbench entsteht bei rocketbase in der Metropolregion Hamburg. Wir bauen seit 2015 Software für
+          Betriebe. Unser Marketing haben wir zwischendurch auch machen lassen. Besser gefahren sind wir jedes Mal,
+          wenn wir es selbst in der Hand hatten.
         </p>
         <p style="margin-top:16px">
-          Die Anzeigen rechts liefen für rocketbase.io, entworfen in derselben KI-Werkstatt, die in campaignbench
-          steckt. Die Zahlen darunter lesen wir jede Woche, und sie stehen hier, wie sie sind: Von 66 Leuten am
-          Kontaktschritt fangen 11 das Formular an. An dieser Stelle arbeiten wir gerade.
+          Wer selbst macht, versteht, warum ein Post ankommt und der nächste verpufft. Und eigene Ideen landen im
+          Motiv, statt in einer Abstimmungsschleife zu versanden. Der Astronaut rechts ist so eine: Er läuft seit
+          Wochen durch unsere Posts für rocketbase.io. Was uns dafür fehlte, war ein Werkzeug. Also haben wir es gebaut.
+        </p>
+        <p style="margin-top:16px">
+          Die Zahlen darunter lesen wir jede Woche, und sie stehen hier, wie sie sind: Von 66 Leuten am Kontaktschritt
+          fangen 11 das Formular an. An dieser Stelle arbeiten wir gerade.
         </p>
         <p class="team-sig">Marten Prieß, Gründer</p>
       </div>
       <div class="team-ads">
         {ads.map((a) => (
           <figure>
-            <Image src={a.src} alt={a.alt} widths={[240, 480]} sizes="(min-width: 960px) 150px, 45vw" />
+            <Image src={a.src} alt={a.alt} widths={[240, 480]} sizes="(min-width: 960px) 230px, 45vw" />
             <figcaption>{a.cap}</figcaption>
           </figure>
         ))}

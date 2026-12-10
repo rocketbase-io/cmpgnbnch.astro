@@ -486,8 +486,8 @@ section { padding: 88px 0; }
 @media (min-width: 960px) { .team-grid { grid-template-columns: 1fr 1.1fr; gap: 56px; } }
 .team-grid > * { min-width: 0; }
 .team-sig { margin: 18px 0 0; font-weight: 650; }
-.team-ads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 640px) { .team-ads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.team-ads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+@media (min-width: 960px) { .team-ads { max-width: 470px; justify-self: end; width: 100%; } }
 .team-ads figure { margin: 0; }
 .team-ads img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 1px 2px rgb(23 21 26 / .12), 0 14px 24px -16px rgb(23 21 26 / .5); }
 .team-ads figure:nth-child(odd) img { transform: rotate(-1.2deg); }

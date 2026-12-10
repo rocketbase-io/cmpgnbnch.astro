@@ -26,7 +26,7 @@ export const startFaqs: FaqItem[] = [
   },
   {
     question: 'Wo liegen unsere Daten?',
-    answer: 'Auf Servern in Deutschland. Betreiber ist die rocketbase.io software productions GmbH aus Winsen (Luhe).',
+    answer: 'Auf Servern in Deutschland. Betreiber ist die rocketbase.io software productions GmbH aus der Metropolregion Hamburg.',
   },
 ];
 

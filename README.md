@@ -49,7 +49,7 @@ Die Produktansichten sind kein Screenshot. Sie werden im Browser aus Beispieldat
 
 ## Echte Zahlen und Motive
 
-Der Abschnitt „Wer dahintersteckt“ (`src/components/site/Team.astro`) zeigt als einziger echte Daten: vier Anzeigen von rocketbase.io (aus `rcktbs-sales/ads/welle-1`, verkleinert nach `src/assets/proof/`) und den Trichter der eigenen Funnel-Seiten über 30 Tage. Die Zahlen kommen aus dem Sales-Backend:
+Der Abschnitt „Wer dahintersteckt“ (`src/components/site/Team.astro`) zeigt als einziger echte Daten: vier Posts von rocketbase.io (die Astronauten-Posts aus `rcktbs.astro/src/assets/instagram`, verkleinert nach `src/assets/proof/`) und den Trichter der eigenen Funnel-Seiten über 30 Tage. Die Zahlen kommen aus dem Sales-Backend:
 
 ```sh
 curl -H "X-Api-Token: $SALES_API_TOKEN" "$SALES_API_URL/api/website-stats/funnel?days=30"

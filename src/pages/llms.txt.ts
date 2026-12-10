@@ -32,7 +32,7 @@ export const GET: APIRoute = ({ site }) => {
 
 campaignbench ist eine Web-App für Betriebe und kleine Agenturen, die ihr Marketing selbst machen. Ideen für Social-Media-Posts, Webinhalte und Briefaktionen entstehen mit KI auf einem Board, werden freigegeben und eingeplant und danach ausgewertet: von den Werbeausgaben bei Meta bis zu den Leads auf der eigenen Website.
 
-Status: in Entwicklung, Warteliste über den Fragebogen auf der Startseite. Betreiber: ${siteConfig.legalName}, ${siteConfig.address?.city}.
+Status: in Entwicklung, Warteliste über den Fragebogen auf der Startseite. Betreiber: ${siteConfig.legalName}, Metropolregion Hamburg.
 
 ## Funktionen
 
