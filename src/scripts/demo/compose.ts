@@ -54,7 +54,7 @@ export function mountCompose(root: HTMLElement): void {
 
   const renderInputs = () => {
     mat.innerHTML = MATERIAL.map(
-      (k) => `<button type="button" class="cmp-photo ${k === photo ? 'on' : ''}" data-photo="${k}" aria-pressed="${k === photo}" title="${esc(PHOTOS[k].alt)}"><img src="${PHOTOS[k].src}" alt="" loading="lazy" /><small>${PHOTO_LABEL[k]}</small></button>`,
+      (k) => `<button type="button" class="cmp-photo ${k === photo ? 'on' : ''}" data-photo="${k}" aria-pressed="${k === photo}" title="${esc(PHOTOS[k].alt)}"><img src="${PHOTOS[k].src}" alt="" /><small>${PHOTO_LABEL[k]}</small></button>`,
     ).join('');
     presets.innerHTML = COMPOSE.map((p) => `<button type="button" class="${p.id === preset.id ? 'on' : ''}" data-preset="${p.id}">${esc(p.label)}</button>`).join('');
   };

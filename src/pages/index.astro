@@ -125,23 +125,26 @@ const roadmap = [
     </div>
   </section>
 
-  <!-- Briefaktionen -->
+  <!-- Briefaktionen: nur ein Anreißer, die Details zum Ausprobieren stehen auf /briefaktionen/ -->
   <section id="brief" class="ruled">
-    <div class="wrap">
-      <div class="sec-head">
+    <div class="wrap split">
+      <div>
         <span class="eyebrow">Briefaktionen</span>
-        <h2>Ein Brief, der zeigt statt erzählt.</h2>
+        <h2>Vierzig Briefe. <span class="ser">Keiner wie der andere.</span></h2>
         <p class="lead">
-          Für Firmenkunden wirkt Papier oft besser als der zehnte Post. Aus einer Firmenliste, einem Auftrag und einem
-          Layout werden vierzig Briefe, jeder mit eigenem Einstieg und einem Beispiel in der Hausfarbe der Firma.
-          LetterXpress druckt und frankiert, der QR-Code zeigt, wer gescannt hat.
+          Für Firmenkunden wirkt Papier oft besser als der zehnte Post. Aus einer Firmenliste und einem Auftrag in einem
+          Absatz schreibt campaignbench jeden Brief neu. Gelb markiert ist, was nur in diesem einen steht.
         </p>
+        <ul class="checks">
+          <li><span><b>Eigener Einstieg</b> und ein Beispiel in der Hausfarbe der Firma.</span></li>
+          <li><span><b>LetterXpress</b> druckt, kuvertiert und frankiert.</span></li>
+          <li><span><b>QR-Code je Brief:</b> Du siehst, wer gescannt und wer einen Termin gebucht hat.</span></li>
+        </ul>
+        <a class="btn btn-ghost" style="margin-top:24px" href="/briefaktionen/">Auftrag und Layout ausprobieren →</a>
       </div>
-      <div class="stage">
-        <Demo kind="letter" />
+      <div style="max-width:520px;width:100%;justify-self:center">
+        <Demo kind="letter" opts={{ compact: true }} />
       </div>
-      <p class="hint" style="margin-top:14px">Klickbar: Auftrag, Layout oder Empfänger wechseln. Gelb ist, was nur in diesem Brief steht.</p>
-      <a class="btn btn-ghost" style="margin-top:20px" href="/briefaktionen/">Mehr zu Briefaktionen →</a>
     </div>
   </section>
 

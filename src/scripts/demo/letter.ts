@@ -54,13 +54,15 @@ const TOTAL = 40;
  * Briefe zum Durchblättern. Gelb markiert ist, was es nur in diesem einen Brief gibt.
  * Der Brief ist der echte von rocketbase.io, Empfänger und Verläufe sind erfunden.
  */
-export function mountLetter(root: HTMLElement): void {
+export function mountLetter(root: HTMLElement, opts: { compact?: boolean } = {}): void {
+  const compact = !!opts.compact;
   let cur = 0;
   let auftrag = 0;
   let layout: Layout = 'beispiel';
   let marks = true;
 
-  root.innerHTML = `<div class="lt">
+  // Kleine Fassung für die Startseite: nur der Stapel, oben angeschnitten, zum Durchblättern.
+  root.innerHTML = `<div class="lt ${compact ? 'lt-compact' : ''}">
     <div class="lt-in">
       <div class="lt-box">
         <span class="lt-step">1</span><b>Firmenliste</b>

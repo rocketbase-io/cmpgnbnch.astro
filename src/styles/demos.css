@@ -146,7 +146,7 @@
 .ib-status { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--neutral-250); color: var(--ink-700); white-space: nowrap; }
 .ib-status.st-board { background: var(--mint-700); color: #fff; }
 .ib-status.st-arbeit { background: var(--signal-500); color: #fff; }
-.ib-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--fg-muted); }
+.ib-card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 6px; font-size: 11px; color: var(--fg-muted); }
 /* Im Board haben alle Karten dieselbe Höhe; Reels zeigen dort den 4:5-Ausschnitt wie im Feed. */
 .ib-grid .mot.is-reel { aspect-ratio: 4 / 5; }
 /* Kleine Hero-Fassung: auf dem Handy nur die vorgewählte Karte, dafür groß */
@@ -322,13 +322,14 @@
 .chn-sub { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13.5px; }
 .chn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .chn-grid.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .chn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .chn-post { position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; outline: none; }
 .chn-post .mot { aspect-ratio: 1; }
 .chn-post .mot-l-split .mot-img { height: 50%; }
 .chn-post .mot-l-split .mot-text { top: 50%; }
 .chn-post.best { box-shadow: 0 0 0 2px var(--flare-500); }
 .chn-fmt { position: absolute; right: 6px; top: 6px; z-index: 4; color: #fff; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }
-.chn-best { position: absolute; left: 6px; bottom: 6px; z-index: 4; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--flare-500); color: #fff; }
+.chn-best { position: absolute; right: 28px; top: 5px; z-index: 4; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--flare-500); color: #fff; }
 .chn-over { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10px; color: #fff; font-size: 12.5px; line-height: 1.45; background: rgb(23 21 26 / .82); opacity: 0; transition: opacity .2s; }
 .chn-over b { font-size: 18px; letter-spacing: -0.03em; }
 .chn-over small { opacity: .7; font-size: 11px; }
@@ -467,6 +468,14 @@
 .lt-cap { font-size: 11px; color: var(--fg-muted); }
 .lt-sig span { font-weight: 700; }
 .lt-foot { font-size: 10px; color: var(--fg-muted); border-top: 1px solid var(--rule); padding-top: 8px; margin: 14px 0 0 !important; }
+/* Kleine Fassung (Startseite): nur der Stapel, unten ausgeblendet */
+.lt-compact .lt-in, .lt-compact .lt-out-head, .lt-compact .lt-side { display: none; }
+.lt-compact .lt-work { grid-template-columns: 1fr; }
+.lt-compact .lt-paper { max-height: 470px; overflow: hidden; padding: 22px 24px; font-size: 12px; }
+.lt-compact .lt-paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, #fff 85%); border-radius: 0 0 4px 4px; }
+.lt-compact .lt-head { margin-bottom: 14px; }
+.lt-compact .lt-top { margin-bottom: 14px; }
+.lt-compact .lt-contact { display: none; }
 .lt-ex-kurz { grid-template-columns: 76px 1fr; font-size: 12.5px; }
 @media (max-width: 560px) { .lt-ex-kurz { grid-template-columns: 76px 1fr; } }
 .lt-nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }

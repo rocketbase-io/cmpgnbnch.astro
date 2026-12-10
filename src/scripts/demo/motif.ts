@@ -59,7 +59,9 @@ export function motifHtml(
 ): string {
   const { size = 'sm', format, slides, brand = true } = opts;
   const p = PHOTOS[m.photo];
-  const img = `<img class="mot-img" src="${p.src}" alt="${size === 'xs' ? '' : esc(p.alt)}" loading="lazy" decoding="async" />`;
+  // Ohne loading="lazy" und decoding="async": Die Dummies bauen ihr HTML bei jedem Klick neu auf.
+  // Die sieben Fotos liegen dann im Cache und stehen sofort da, statt kurz leer aufzublitzen.
+  const img = `<img class="mot-img" src="${p.src}" alt="${size === 'xs' ? '' : esc(p.alt)}" />`;
   const dots =
     format === 'karussell' && slides
       ? `<span class="mot-dots">${Array.from({ length: Math.min(slides, 6) }, (_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</span>`
